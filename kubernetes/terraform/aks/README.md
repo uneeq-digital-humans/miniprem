@@ -71,7 +71,7 @@ Update the following required values:
 # Azure subscription ID
 azure_subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
-# DHOP credentials (from UneeQ platform)
+# DHOP credentials (from Uneeq platform)
 dhop_tenant_id = "your-tenant-id"
 dhop_api_key   = "your-api-key"
 
@@ -529,7 +529,7 @@ For issues specific to:
 - **Azure/AKS**: Check Azure Portal → Support
 - **GPU Operator**: https://github.com/NVIDIA/gpu-operator
 - **MiniPrem**: Check project documentation
-- **UneeQ Platform**: Contact UneeQ support
+- **Uneeq Platform**: Contact Uneeq support
 
 ## Next Steps
 

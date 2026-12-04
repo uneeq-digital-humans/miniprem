@@ -18,7 +18,7 @@ ngc_api_key: ""                              # nvapi-...  (NIM + RAG model pulls
 harbor_username: ""                          # robot$uneeq+...   (Renny + kiosk images)
 harbor_password: ""
 
-# --- UneeQ platform (Renny + kiosk persona) ----------------------------------
+# --- Uneeq platform (Renny + kiosk persona) ----------------------------------
 dhop_api_key: ""                             # base64 platform key — NO "DHOP " prefix
 dhop_tenant_id: ""
 persona_id: ""                               # kiosk MiniPrem persona id

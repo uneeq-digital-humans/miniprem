@@ -18,11 +18,11 @@ Enabling Agentic Workflows with Asynchronous Text-to-Speech Control
 
 ## Introduction
 
-This guide describes the **Direct Speak** integration pattern for UneeQ digital humans. This pattern enables advanced agentic workflows where your application maintains full control over the conversation flow and can send multiple sequential speech outputs from a single user input.
+This guide describes the **Direct Speak** integration pattern for Uneeq digital humans. This pattern enables advanced agentic workflows where your application maintains full control over the conversation flow and can send multiple sequential speech outputs from a single user input.
 
 ### Who is this guide for?
 
-- Developers integrating UneeQ digital humans with custom AI/LLM backends
+- Developers integrating Uneeq digital humans with custom AI/LLM backends
 - Teams building agentic applications that require multiple response outputs
 - Architects designing conversational AI systems with complex orchestration layers
 
@@ -39,7 +39,7 @@ This guide describes the **Direct Speak** integration pattern for UneeQ digital 
 
 ## Traditional Architecture Pattern
 
-In the traditional integration pattern, the UneeQ renderer (Renny) acts as the central orchestrator for all conversation flows. User input is transcribed, sent to the renderer, which then forwards requests to the AI backend and handles the response.
+In the traditional integration pattern, the Uneeq renderer (Renny) acts as the central orchestrator for all conversation flows. User input is transcribed, sent to the renderer, which then forwards requests to the AI backend and handles the response.
 
 ### Flow Overview
 
@@ -47,7 +47,7 @@ In the traditional integration pattern, the UneeQ renderer (Renny) acts as the c
 |------|--------|
 | 1 | User speaks into microphone |
 | 2 | Speech-to-Text service transcribes audio to text |
-| 3 | WebApp sends transcript to Renny (UneeQ Renderer) |
+| 3 | WebApp sends transcript to Renny (Uneeq Renderer) |
 | 4 | Renny forwards request to AI Backend |
 | 5 | AI Backend processes (RAG, LLM, APIs) and returns text response |
 | 6 | Renny receives text and sends to TTS service |
@@ -179,7 +179,7 @@ The **Direct Speak** pattern decouples the AI orchestration from the renderer. Y
 
 ### The uneeq.speak() Function
 
-The `speak()` function is available on the UneeQ SDK instance. It sends a text string directly to the digital human renderer, which then converts it to speech using the configured TTS provider and performs lip-sync animation.
+The `speak()` function is available on the Uneeq SDK instance. It sends a text string directly to the digital human renderer, which then converts it to speech using the configured TTS provider and performs lip-sync animation.
 
 ### Function Signature
 
@@ -345,7 +345,7 @@ The following table summarizes the key differences between the traditional archi
 
 **Use Traditional Pattern when:**
 - Simple Q&A interactions with single responses
-- Using UneeQ's built-in conversation platform
+- Using Uneeq's built-in conversation platform
 - Rapid prototyping without custom backend
 
 **Use Direct Speak Pattern when:**
@@ -359,7 +359,7 @@ The following table summarizes the key differences between the traditional archi
 
 ## Additional Resources
 
-### UneeQ SDK Documentation
+### Uneeq SDK Documentation
 
 | Resource | Link |
 |----------|------|

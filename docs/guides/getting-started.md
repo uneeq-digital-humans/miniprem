@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # Getting Started with MiniPrem
 
@@ -61,15 +61,15 @@ You'll need the following information during installation:
 
 | Configuration         | Description                                 | Example                                      |
 |-----------------------|---------------------------------------------|----------------------------------------------|
-| UneeQ Platform Address | Address of the UneeQ signaling service      | api.enterprise.uneeq.io (US) / api-eu.enterprise.uneeq.io (EU) |
-| UneeQ Platform API Key | API key for UneeQ platform                  | your_uneeq_api_key_here                      |
-| Tenant ID             | Your UneeQ tenant identifier                | your_tenant_id_here                          |
+| Uneeq Platform Address | Address of the Uneeq signaling service      | api.enterprise.uneeq.io (US) / api-eu.enterprise.uneeq.io (EU) |
+| Uneeq Platform API Key | API key for Uneeq platform                  | your_uneeq_api_key_here                      |
+| Tenant ID             | Your Uneeq tenant identifier                | your_tenant_id_here                          |
 | Azure Region          | Azure region for speech services            | your_azure_region                            |
 | Azure Speech Key      | Azure speech service API key                | your_azure_speech_key_here                   |
 | Renny Image           | Docker image for Renny digital human        | cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b |
 | RIME API Key          | Docker image for RIME text-to-speech        | your_rime_api_key                            |
 | Huggingface Token     | Token for access to Huggingface             | your_huggingface_token                       |
-| UneeQ Harbor Token | Token for access to UneeQ's image repo     | your_personal_access_token                   |
+| Uneeq Harbor Token | Token for access to Uneeq's image repo     | your_personal_access_token                   |
 
 > **EU Enterprise deployments:** Use `--region eu` during installation or set `UNEEQ_REGION=eu` to configure EU-specific endpoints (`api-eu.enterprise.uneeq.io`, `cdn-eu.enterprise.uneeq.io`).
 
@@ -131,7 +131,7 @@ Once your MiniPrem platform is up and running, proceed to:
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -139,10 +139,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

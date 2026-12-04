@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # Azure AKS Production Deployment
 
@@ -112,7 +112,7 @@ Azure Cloud (East US)
 3. **Terraform** >= 1.5.0
 4. **kubectl** >= 1.28.0 (Kubernetes CLI)
 5. **Helm** >= 3.12.0 (Kubernetes package manager)
-6. **Harbor** account with access to UneeQ repositories
+6. **Harbor** account with access to Uneeq repositories
 7. **Renny Helm chart** (renny-chart.tgz file)
 
 ### Installation Commands
@@ -691,10 +691,10 @@ This Azure AKS deployment is part of the MiniPrem platform, licensed under the M
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

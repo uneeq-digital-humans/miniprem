@@ -1,6 +1,6 @@
 <div align="center">
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 # MiniPrem Monitor - macOS Deployment Guide
 
@@ -2676,7 +2676,7 @@ grep -r "your-search-term" docs/ *.md
 
 #### 4. Community Resources
 
-**UneeQ Digital Humans:**
+**Uneeq Digital Humans:**
 - **Website:** https://www.digitalhumans.com
 - **Support Email:** support@digitalhumans.com
 - **Documentation:** https://docs.digitalhumans.com
@@ -3000,9 +3000,9 @@ MiniPrem Monitor is now running on your Mac.
 
 ---
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 **Digital Humans. Unlimited Possibilities.**
 

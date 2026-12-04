@@ -49,7 +49,7 @@ resource "azurerm_public_ip" "nat" {
 # Required for:
 #   - Pulling container images from Harbor/ACR
 #   - Kubernetes API calls
-#   - External service communication (UneeQ DHOP, etc.)
+#   - External service communication (Uneeq DHOP, etc.)
 resource "azurerm_nat_gateway" "main" {
   name                = "${local.cluster_name}-nat-gateway"
   location            = azurerm_resource_group.main.location

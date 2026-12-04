@@ -66,9 +66,9 @@ config:
   security:
     allowInsecureAdmin: false
 
-  # Per-language persona definitions. Each language has both a "cloud" (UneeQ
+  # Per-language persona definitions. Each language has both a "cloud" (Uneeq
   # hosted) and "miniprem" (on-prem) variant. Customers typically need to
-  # change the `id` to their own UneeQ persona ID.
+  # change the `id` to their own Uneeq persona ID.
   personas:
     en:
       cloud:
@@ -116,7 +116,7 @@ config:
 
   # Conversation ownership. On the all-in-one box the KIOSK owns the call:
   # it POSTs the native NVIDIA RAG payload directly to the RAG server and
-  # Direct-Speaks the answer, bypassing UneeQ's persona conversation endpoint.
+  # Direct-Speaks the answer, bypassing Uneeq's persona conversation endpoint.
   # Operators can change all of this in the kiosk Settings ▸ Brain tab.
   #   provider: "rag" | "uneeq"
   conversation:
@@ -144,7 +144,7 @@ config:
   # code / phone-as-remote flow).
   standalone: true
 
-  # UneeQ SDK option overrides — all VAD/mic disabled by default.
+  # Uneeq SDK option overrides — all VAD/mic disabled by default.
   # Override any key via: --set config.uneeq.<key>=<value>
   uneeq:
     enableMicrophone: false

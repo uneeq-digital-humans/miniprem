@@ -1,5 +1,5 @@
 ---
-# Deploys the full UneeQ stack by driving the proven, env-parameterised
+# Deploys the full Uneeq stack by driving the proven, env-parameterised
 # deploy-allinone.sh (NIM Gemma, Riva TTS/STT, NVIDIA RAG, rag-adapter, Phoenix,
 # Renny, kiosk, host-helper, TLS + their secrets), then codifies the Renny DHOP
 # wiring that isn't env-driven in the script. Reusing the tested orchestrator

@@ -1,13 +1,13 @@
 /* ==========================================================================
    MiniPrem Documentation PDF Styles
-   Professional print-ready styling with UneeQ branding
+   Professional print-ready styling with Uneeq branding
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    CSS Variables and Base Configuration
    -------------------------------------------------------------------------- */
 :root {
-    /* UneeQ Brand Colors */
+    /* Uneeq Brand Colors */
     --uneeq-orange: #FAA933;
     --uneeq-pink: #ED2185;
     --uneeq-gradient: linear-gradient(135deg, var(--uneeq-orange), var(--uneeq-pink));
@@ -47,7 +47,7 @@
     margin: 20mm 18mm 20mm 18mm;
 
     @bottom-left {
-        content: "\00A9  UneeQ {{CURRENT_YEAR}}";
+        content: "\00A9  Uneeq Ltd. {{CURRENT_YEAR}}";
         font-family: var(--font-sans);
         font-size: 9pt;
         color: var(--text-muted);
@@ -71,7 +71,7 @@
 /* TOC page configuration */
 @page toc {
     @bottom-left {
-        content: "\00A9  UneeQ {{CURRENT_YEAR}}";
+        content: "\00A9  Uneeq Ltd. {{CURRENT_YEAR}}";
     }
     @bottom-right {
         content: "Page " counter(page);

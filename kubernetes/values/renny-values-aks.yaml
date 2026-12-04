@@ -21,7 +21,7 @@
 # - Total Capacity: 4-20 Renny instances (2 pods per node)
 
 # Renny container image
-# Image is pulled from UneeQ's Harbor registry (cr.uneeq.io)
+# Image is pulled from Uneeq's Harbor registry (cr.uneeq.io)
 # Contact help@uneeq.com for Harbor robot account credentials
 # Rolling enterprise build; imagePullPolicy: Always re-pulls each rollout.
 # To freeze a known-good build, pin e.g. 0.1428-6654b + imagePullPolicy: IfNotPresent.
@@ -60,7 +60,7 @@ resources:
 # These values are typically overridden by my-renny-values.yml in production
 #
 # IMPORTANT: Conversation platform (Flowise, etc.) is configured in the
-# UneeQ Admin Portal, NOT here. Renny retrieves conversation settings
+# Uneeq Admin Portal, NOT here. Renny retrieves conversation settings
 # from DHOP based on persona configuration.
 renderer:
   launchDarkly:
@@ -112,7 +112,7 @@ renderer:
 
   # ===== Unreal Engine Configuration =====
   unrealEngine:
-    config: ""  # Base64 encoded UneeQ's Unreal Engine SDK licence file
+    config: ""  # Base64 encoded Uneeq's Unreal Engine SDK licence file
     # Command line arguments for Unreal Engine
     args:
       - "/Game/Live_Levels/BlankScene"

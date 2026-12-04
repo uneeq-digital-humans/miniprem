@@ -1,12 +1,12 @@
 # PDF Documentation Generator
 
-Generate professional PDF documentation from your MiniPrem installation with UneeQ branding, table of contents, and category filtering.
+Generate professional PDF documentation from your MiniPrem installation with Uneeq branding, table of contents, and category filtering.
 
 ## Overview
 
 The PDF generator script converts your MiniPrem markdown documentation into a professionally formatted PDF document. Features include:
 
-- **Cover page** with UneeQ logo and document title
+- **Cover page** with Uneeq logo and document title
 - **Table of contents** with clickable page references
 - **Category filtering** to generate docs for specific topics
 - **Syntax highlighting** for code blocks
@@ -94,7 +94,7 @@ Generate documentation for specific topics:
 
 The generated PDF includes:
 
-1. **Cover page** - UneeQ logo, document title, generation date
+1. **Cover page** - Uneeq logo, document title, generation date
 2. **Table of contents** - Clickable navigation with page numbers
 3. **Document content** - All selected documentation with syntax highlighting
 4. **Page footer** - Copyright notice and page numbers

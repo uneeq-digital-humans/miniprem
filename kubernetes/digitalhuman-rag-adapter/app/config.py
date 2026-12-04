@@ -1,4 +1,4 @@
-"""Configuration for the UneeQ <-> NVIDIA RAG adapter.
+"""Configuration for the Uneeq <-> NVIDIA RAG adapter.
 
 All settings are environment-driven so the same image works from local docker,
 the MiniPrem Helm chart, and the autoinstall ISO seed without rebuilds.

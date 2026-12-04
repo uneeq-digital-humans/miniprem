@@ -183,7 +183,7 @@ kubectl get pods -A
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `RENNY_QUALITY_LEVEL` | `miniprem` | Quality mode: `miniprem` (high) or `web` (optimized) |
-| `DHOP_ADDRESS` | `wss://api.enterprise.uneeq.io/...` | UneeQ platform WebSocket URL |
+| `DHOP_ADDRESS` | `wss://api.enterprise.uneeq.io/...` | Uneeq platform WebSocket URL |
 | `DHOP_APIKEY` | (required) | Your DHOP API key |
 | `DHOP_TENANTID` | (required) | Your DHOP tenant ID |
 | `SLEEP_TIMER_SECS` | `5.0` | Seconds before entering sleep mode after session |
@@ -314,14 +314,14 @@ these apply:
 
 **Important — what actually controls session quality:** the per-session rendering profile
 (resolution, character scene, ray-tracing settings, FPS cap) is **delivered by the
-persona configuration in the UneeQ portal via DHOP at session start** — verified A/B on
+persona configuration in the Uneeq portal via DHOP at session start** — verified A/B on
 0.1332 and 0.1400. `RENNY_QUALITY_LEVEL` sets the renderer pool's mode; it does not
 override what a persona delivers per session. Configure resolution and quality on the
 persona, and allow ~10 minutes for portal changes to propagate to session delivery.
 
 ### Resolution Settings
 
-| Resolution | Persona setting (UneeQ portal) |
+| Resolution | Persona setting (Uneeq portal) |
 |------------|--------------------------------|
 | 720p | 1280×720 |
 | 1080p | 1920×1080 |
@@ -560,9 +560,9 @@ sessions:
   randomized speech, headless or interactive.
 - **Full methodology** (delivery gates, per-session FPS, descending concurrency ladders,
   10-minute stability holds, branded PDF report): the `renny-density-report` skill in the
-  UneeQ Claude Code marketplace packages the complete procedure used for the July 2026
+  Uneeq Claude Code marketplace packages the complete procedure used for the July 2026
   RTX PRO 6000 capacity report.
-- Measure at a defined FPS floor (30 FPS is UneeQ's lip-sync quality bar; report 20 FPS
+- Measure at a defined FPS floor (30 FPS is Uneeq's lip-sync quality bar; report 20 FPS
   numbers alongside if comparing against older tests), on warmed renderers, and count a
   configuration as stable only if a sustained hold completes without renderer restarts.
 
@@ -635,7 +635,7 @@ driver 595.84, continuously speaking sessions, 20 FPS floor):
 | 1440p | 7 | 2 |
 | 4K | 5 | 1 |
 
-At UneeQ's 30 FPS lip-sync bar the numbers are lower (e.g. 1080p: 5 web / 2 miniprem).
+At Uneeq's 30 FPS lip-sync bar the numbers are lower (e.g. 1080p: 5 web / 2 miniprem).
 
 **Estimates** (unvalidated, VRAM-model only — see caution below):
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Reply to an @claude mention via UneeQ's self-hosted vLLM endpoints.
+Reply to an @claude mention via Uneeq's self-hosted vLLM endpoints.
 
 Canonical copy — used by this repo's reusable CI workflows. Public repos
 (e.g. miniprem) cannot call this private marketplace's reusable workflows,
@@ -198,8 +198,8 @@ def main():
     # Dev first: it serves qwen38-flash-next, which is the preferred reviewer.
     # Prod is the always-on qwen fallback for when Dev is scaled to zero or down.
     for label, ep_var, key_var, prefer in (
-        ("UneeQ Dev", "UNEEQ_VLLM_DEV_ENDPOINT", "UNEEQ_VLLM_DEV_KEY", "qwen38-flash-next"),
-        ("UneeQ Prod", "UNEEQ_VLLM_PROD_ENDPOINT", "UNEEQ_VLLM_PROD_KEY", "qwen"),
+        ("Uneeq Dev", "UNEEQ_VLLM_DEV_ENDPOINT", "UNEEQ_VLLM_DEV_KEY", "qwen38-flash-next"),
+        ("Uneeq Prod", "UNEEQ_VLLM_PROD_ENDPOINT", "UNEEQ_VLLM_PROD_KEY", "qwen"),
     ):
         ep = os.environ.get(ep_var, "").strip().rstrip("/")
         key = os.environ.get(key_var, "").strip()
@@ -207,7 +207,7 @@ def main():
             endpoints.append((label, ep, key, prefer))
 
     if not endpoints:
-        print("[FAIL] No UneeQ endpoints configured.", flush=True)
+        print("[FAIL] No Uneeq endpoints configured.", flush=True)
         sys.exit(1)
 
     content = None
@@ -226,7 +226,7 @@ def main():
             print(f"[WARN] {label} unavailable: {exc}", flush=True)
 
     if content is None:
-        print("[FAIL] All UneeQ endpoints failed.", flush=True)
+        print("[FAIL] All Uneeq endpoints failed.", flush=True)
         sys.exit(1)
 
     if issue_num and repo:

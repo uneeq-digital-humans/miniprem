@@ -30,7 +30,7 @@ services:
     environment:
       - MONITOR_MODE=standalone
       - LOG_LEVEL=info
-      # UneeQ Tenant ID for Admin Portal link (configure in host environment or .env file)
+      # Uneeq Tenant ID for Admin Portal link (configure in host environment or .env file)
       - DHOP_TENANTID=${DHOP_TENANTID:-}
       # Telemetry configuration
       - MINIPREM_TELEMETRY_ENDPOINT=https://renny.services.uneeq.io/telemetry/heartbeat

@@ -2,14 +2,14 @@
 # Mounted over /usr/share/nginx/html/config.yaml. The kiosk's Chrome runs on the
 # box, so all endpoints are localhost (zero config; streaming-safe secure context).
 app:
-  name: "UneeQ NVIDIA Digital Human"
+  name: "Uneeq NVIDIA Digital Human"
   environment: "production"
 
 brands:
   dell:
     personas:
       en:
-        # TODO: set the DHOP persona ID for this tenant (from the UneeQ Admin Portal).
+        # TODO: set the DHOP persona ID for this tenant (from the Uneeq Admin Portal).
         miniprem:
           CDN: "https://cdn.enterprise.uneeq.io/hosted-experience/deploy/index.js"
           API: "https://api.enterprise.uneeq.io"
@@ -35,7 +35,7 @@ conversation:
   streaming: false             # localhost is a secure context, but non-streaming is the safe default
   # No systemPrompt baked: the kiosk falls back to the shared DEFAULT_PERSONA_PROMPT
   # (persona + full emotion/gesture instructions) so the configured default always
-  # matches the "Reset to UneeQ default" button. Set one here only to override it.
+  # matches the "Reset to Uneeq default" button. Set one here only to override it.
   rag:
     # generation=nim uses searchEndpoint (skipped if RAG profile not running);
     # generation=rag uses endpoint (/v1/generate).

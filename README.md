@@ -1,10 +1,10 @@
 <div align="center">
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 # MiniPrem Platform
 
-> Deploy and run UneeQ digital humans on your own infrastructure.
+> Deploy and run Uneeq digital humans on your own infrastructure.
 
 </div>
 
@@ -39,9 +39,9 @@ cd miniprem
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 **Digital Humans. Unlimited Possibilities.**
 

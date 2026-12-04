@@ -155,7 +155,7 @@ prompt_deployment_target() {
     fi
 }
 
-# Function to prompt for UneeQ platform region (US or EU)
+# Function to prompt for Uneeq platform region (US or EU)
 prompt_for_region() {
     # Check CLI argument first
     if [ -n "${UNEEQ_REGION:-}" ]; then
@@ -175,7 +175,7 @@ prompt_for_region() {
 
     # Interactive prompt
     echo ""
-    echo "Select UneeQ platform region:"
+    echo "Select Uneeq platform region:"
     echo "  1) US Enterprise (default)"
     echo "  2) EU Enterprise"
     echo ""
@@ -204,7 +204,7 @@ prompt_for_telemetry_consent() {
 ┌─────────────────────────────────────────────────────────────────┐
 │                    MiniPrem Telemetry Notice                    │
 ├─────────────────────────────────────────────────────────────────┤
-│ This installation sends anonymous usage data to UneeQ:          │
+│ This installation sends anonymous usage data to Uneeq:          │
 │                                                                 │
 │ ✓ Installation notification (one-time)                          │
 │ ✓ Heartbeat every 15 minutes to monitor uptime                  │
@@ -217,7 +217,7 @@ prompt_for_telemetry_consent() {
 │                                                                 │
 │ We DO NOT collect:                                              │
 │   ✗ IP addresses, hostnames, or network identifiers             │
-│   ✗ UneeQ credentials, API keys, or tokens                      │
+│   ✗ Uneeq credentials, API keys, or tokens                      │
 │   ✗ Conversation data or chat history                           │
 │   ✗ Any content processed by Renny                              │
 │   ✗ Customer information                                        │

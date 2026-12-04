@@ -68,7 +68,7 @@ config:
     rivaUrl: ""
     language: "en-US"
 
-  # UneeQ SDK options — mirrors enterprise hosted experience reference defaults.
+  # Uneeq SDK options — mirrors enterprise hosted experience reference defaults.
   # Override any key via: --set config.uneeq.<key>=<value>
   uneeq:
     enableMicrophone: false

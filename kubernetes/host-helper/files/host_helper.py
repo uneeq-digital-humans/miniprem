@@ -3,7 +3,7 @@ for the two things the browser/containers can't do themselves:
 
   1. Audio device control (PulseAudio/PipeWire via `pactl`) — list output/input
      devices and set the system DEFAULT, so the digital human's voice (which plays
-     in the cross-origin UneeQ SDK iframe and therefore follows the OS default)
+     in the cross-origin Uneeq SDK iframe and therefore follows the OS default)
      routes to the device chosen in the kiosk Audio tab.
 
   2. NIM model install (Docker + NGC) — pull a model image by name with progress,
@@ -1483,7 +1483,7 @@ def health():
 # --------------------------------------------------------------------------- #
 # Self-hosted remote-mic relay  ("Install Remote Mic Proxy Service" button).
 # Deploys an on-box WebSocket relay so phones can pair with the kiosk without
-# UneeQ's hosted relay. The relay is dependency-free and runs on a stock
+# Uneeq's hosted relay. The relay is dependency-free and runs on a stock
 # node:20-alpine image from a ConfigMap (nothing to build or pull from a registry).
 # --------------------------------------------------------------------------- #
 import base64 as _b64

@@ -2,7 +2,7 @@
 
 ## For Dell Technology Partners
 
-This guide covers the complete installation, configuration, and management of UneeQ MiniPrem on NVIDIA Cloud Native Stack (CNS) deployments.
+This guide covers the complete installation, configuration, and management of Uneeq MiniPrem on NVIDIA Cloud Native Stack (CNS) deployments.
 
 ---
 
@@ -23,7 +23,7 @@ This guide covers the complete installation, configuration, and management of Un
 
 ### What is CNS?
 
-NVIDIA Cloud Native Stack (CNS) is a reference architecture for deploying GPU-accelerated Kubernetes workloads on-premises. MiniPrem CNS deploys the UneeQ digital human platform (Renny) on your local NVIDIA GPU hardware.
+NVIDIA Cloud Native Stack (CNS) is a reference architecture for deploying GPU-accelerated Kubernetes workloads on-premises. MiniPrem CNS deploys the Uneeq digital human platform (Renny) on your local NVIDIA GPU hardware.
 
 ### Installation Modes
 
@@ -74,7 +74,7 @@ NVIDIA Cloud Native Stack (CNS) is a reference architecture for deploying GPU-ac
 | T4 | 16GB | 2 replicas | 1 replica |
 
 > **\* Quality Mode Selection:**
-> - **Web Mode**: For standard/stock digital humans (UneeQ stock character maps)
+> - **Web Mode**: For standard/stock digital humans (Uneeq stock character maps)
 > - **MiniPrem Mode**: For MiniPrem-specific character maps only
 >
 > Choose the quality mode that matches your character map type. See [Quality Level and Character Maps](#quality-level-and-character-maps-critical) for details.
@@ -121,7 +121,7 @@ cat /etc/os-release
 #### 3. Internet Connectivity
 
 Required during installation to:
-- Download container images from UneeQ registry
+- Download container images from Uneeq registry
 - Install MicroK8s and Helm charts
 - (Optional) Pull NIM models from NVIDIA NGC
 
@@ -173,9 +173,9 @@ sudo ./deploy-local.sh
 The script will prompt you for:
 
 1. **Installation Mode**: Minimal or Full Stack
-2. **DHOP Credentials**: API Key and Tenant ID (from UneeQ)
+2. **DHOP Credentials**: API Key and Tenant ID (from Uneeq)
 3. **Quality Level**:
-   - **Web**: For standard/stock digital humans (UneeQ stock character maps)
+   - **Web**: For standard/stock digital humans (Uneeq stock character maps)
    - **MiniPrem**: For MiniPrem-specific character maps only
 4. **Replica Count**: Auto-recommended based on your GPU and quality level
 
@@ -269,12 +269,12 @@ renderer:
 
 | Quality Level | Use With | Description |
 |--------------|----------|-------------|
-| `web` | **Standard/Stock Digital Humans** | For UneeQ stock character maps |
+| `web` | **Standard/Stock Digital Humans** | For Uneeq stock character maps |
 | `miniprem` | **MiniPrem Character Maps ONLY** | For MiniPrem-specific character maps |
 
 **How to Choose:**
 - **Do you have MiniPrem-specific character maps?** → Use `miniprem` quality
-- **Are you using UneeQ stock digital humans?** → Use `web` quality
+- **Are you using Uneeq stock digital humans?** → Use `web` quality
 - **Not sure?** → Use `web` quality (safer default)
 
 **Rules:**
@@ -284,12 +284,12 @@ renderer:
 
 #### Video Resolution Configuration
 
-> **IMPORTANT:** Video resolution is configured via the **UneeQ Admin Portal**, NOT in this values file.
+> **IMPORTANT:** Video resolution is configured via the **Uneeq Admin Portal**, NOT in this values file.
 
 The `ResX` and `ResY` parameters in the Unreal Engine args (`1920x1080`) are for the **rendering surface**, not the final video output resolution.
 
 **To change output resolution:**
-1. Log into the UneeQ Admin Portal
+1. Log into the Uneeq Admin Portal
 2. Navigate to your Digital Human configuration
 3. Adjust the video resolution settings there
 
@@ -313,7 +313,7 @@ renderer:
     # rivaUseSsl: false
 ```
 
-#### DHOP Connection (UneeQ Platform)
+#### DHOP Connection (Uneeq Platform)
 
 ```yaml
 renderer:
@@ -323,7 +323,7 @@ renderer:
     url: "wss://api.enterprise.uneeq.io:443/signalling-service"
 ```
 
-> **Important:** These credentials are provided by UneeQ. Do not change the URL unless instructed.
+> **Important:** These credentials are provided by Uneeq. Do not change the URL unless instructed.
 
 #### Resource Limits
 
@@ -702,15 +702,15 @@ sudo ./miniprem.sh upgrade   # Apply config changes
 | `RENNY_REPLICAS` | Number of Renny pods | (auto-detected) |
 | `NGC_API_KEY` | NVIDIA NGC API key | (prompted) |
 | `GPU_TIMESLICE_REPLICAS` | Time-slices per GPU | 8 |
-| `DHOP_APIKEY` | UneeQ DHOP API Key | (prompted) |
-| `DHOP_TENANTID` | UneeQ DHOP Tenant ID | (prompted) |
+| `DHOP_APIKEY` | Uneeq DHOP API Key | (prompted) |
+| `DHOP_TENANTID` | Uneeq DHOP Tenant ID | (prompted) |
 
 ---
 
 ## Support
 
 For issues with:
-- **MiniPrem/Renny**: Contact UneeQ support
+- **MiniPrem/Renny**: Contact Uneeq support
 - **Dell Hardware**: Contact Dell support
 - **NVIDIA Drivers/GPU Operator**: Refer to NVIDIA documentation
 

@@ -1,4 +1,4 @@
-# Default image. `enterprise-latest` is the rolling UneeQ enterprise build.
+# Default image. `enterprise-latest` is the rolling Uneeq enterprise build.
 # APPLIANCE RULE: imagePullPolicy MUST be IfNotPresent — a field kiosk restarts
 # from its LOCAL image and must never depend on registry reachability to boot.
 # (With Always, a reboot after kubelet image-GC forced a 12 GB re-download — or
@@ -6,7 +6,7 @@
 # EXPLICITLY updates it (change the tag, or delete the local image first).
 # PINNED release build. Do NOT default to `enterprise-latest` — external
 # (ref-architecture) deploys must be reproducible; the rolling tag is for
-# UneeQ-managed appliances that pin via the platform overlay instead.
+# Uneeq-managed appliances that pin via the platform overlay instead.
 image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
 imagePullPolicy: IfNotPresent
 
@@ -16,7 +16,7 @@ deployment:
   replicas: 4
 
 # IMPORTANT: Conversation platform (Flowise, etc.) is configured in the
-# UneeQ Admin Portal, NOT here. Renny retrieves conversation settings
+# Uneeq Admin Portal, NOT here. Renny retrieves conversation settings
 # from DHOP based on persona configuration.
 renderer:
   dhop:

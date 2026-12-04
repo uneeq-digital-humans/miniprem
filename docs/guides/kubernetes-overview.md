@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # Multi-Cloud Kubernetes Deployment
 
@@ -156,7 +156,7 @@ All cloud providers require:
    - GCP: gcloud SDK >= 400.0
 
 3. **Credentials:**
-   - UneeQ tenant ID and API key
+   - Uneeq tenant ID and API key
    - Harbor credentials
    - Cloud provider credentials
 
@@ -467,10 +467,10 @@ This multi-cloud Kubernetes deployment is part of the MiniPrem platform, license
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-MiniPrem includes **anonymous telemetry** to help UneeQ understand deployment health, improve product quality, and provide better support. All telemetry is:
+MiniPrem includes **anonymous telemetry** to help Uneeq understand deployment health, improve product quality, and provide better support. All telemetry is:
 
 - **Anonymous**: No personally identifiable information is collected
 - **Transparent**: This document explains exactly what data is collected
@@ -83,7 +83,7 @@ Without the GPU identifier, we would incorrectly count this as 4 separate machin
 We are committed to your privacy and **do not collect**:
 
 - ❌ IP addresses, hostnames, or network identifiers
-- ❌ UneeQ API keys, credentials, or authentication tokens
+- ❌ Uneeq API keys, credentials, or authentication tokens
 - ❌ **Conversation data or chat history** (no digital human interactions tracked)
 - ❌ Customer data, session content, or user inputs
 - ❌ User emails, names, or organizational information

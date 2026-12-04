@@ -1,4 +1,4 @@
-# host-helper — UneeQ APPLIANCE overlay (CNS/kubeadm all-in-one box).
+# host-helper — Uneeq APPLIANCE overlay (CNS/kubeadm all-in-one box).
 #
 #   helm upgrade --install host-helper ./host-helper -n uneeq \
 #     -f ../values/host-helper-values-cns.yaml

@@ -1,4 +1,4 @@
-# UneeQ + NVIDIA all-in-one (single-box Docker appliance)
+# Uneeq + NVIDIA all-in-one (single-box Docker appliance)
 
 The turnkey Dell-sellable bundle: one box, one `docker compose`, a working
 digital human powered by the local NVIDIA stack — **no Flowise, no Kubernetes,
@@ -15,13 +15,13 @@ Riva STT (localhost:8009) ─► Kiosk owns the conversation ─► Gemma NIM (l
 ## Why it's zero-config
 The kiosk's Chrome runs **on the box**, so every service is at `localhost` on a
 fixed port. No IPs to enter, no HTTPS/Traefik needed (localhost is a Chrome
-secure context, so even streaming works). Renny dials **out** to UneeQ DHOP, so
+secure context, so even streaming works). Renny dials **out** to Uneeq DHOP, so
 it needs no inbound ports.
 
 ## Quick start
 ```sh
 cp .env.example .env          # fill NGC_API_KEY, PLATFORM_KEY, TENANT_ID, TTS key
-docker login cr.uneeq.io      # UneeQ Harbor (Renny + kiosk + ws-proxy images)
+docker login cr.uneeq.io      # Uneeq Harbor (Renny + kiosk + ws-proxy images)
 ./up.sh                       # core stack
 # add document retrieval:
 #   set RAG_COMPOSE in .env, then:  ./up.sh rag

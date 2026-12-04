@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # MiniPrem Troubleshooting Guide
 
@@ -391,7 +391,7 @@ For full details on driver types, installation methods, and GPU compatibility, s
    docker logs renny
    ```
 
-2. Verify UneeQ platform connectivity:
+2. Verify Uneeq platform connectivity:
    ```bash
    curl -I $DHOP_ADDRESS
    ```
@@ -556,7 +556,7 @@ If you want to add more services or change your install type, re-run the install
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -564,10 +564,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

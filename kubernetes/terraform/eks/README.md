@@ -47,7 +47,7 @@ renny_min_size = 10
 renny_max_size = 20
 renny_desired_size = 10
 
-# UneeQ/DHOP Credentials
+# Uneeq/DHOP Credentials
 dhop_tenant_id = "your-tenant-id"
 dhop_api_key = "base64-encoded-api-key"
 

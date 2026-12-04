@@ -1,4 +1,4 @@
-# Self-contained @claude handler: UneeQ Dev vLLM → UneeQ Prod vLLM → Claude.
+# Self-contained @claude handler: Uneeq Dev vLLM → Uneeq Prod vLLM → Claude.
 # miniprem is PUBLIC, so it cannot call reusable workflows in the private
 # claude-code-marketplace repo — the helper scripts are vendored into
 # .github/scripts/ instead. Keep them in sync with the marketplace manually.
@@ -23,8 +23,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      # ── Are any UneeQ vLLM endpoints configured for this repo? ──
-      - name: Probe UneeQ configuration
+      # ── Are any Uneeq vLLM endpoints configured for this repo? ──
+      - name: Probe Uneeq configuration
         id: probe
         env:
           DEV_EP: ${{ secrets.UNEEQ_VLLM_DEV_ENDPOINT }}
@@ -39,7 +39,7 @@ jobs:
           fi
 
       # ── Phase 1: self-hosted vLLM (Dev first, Prod fallback) ────
-      - name: UneeQ Response (Dev → Prod)
+      - name: Uneeq Response (Dev → Prod)
         id: uneeq
         if: steps.probe.outputs.available == 'true'
         continue-on-error: true
@@ -52,7 +52,7 @@ jobs:
           GITHUB_COMMENT_TEXT: ${{ github.event.comment.body }}
         run: python3 .github/scripts/uneeq-comment.py
 
-      # ── Phase 2: Claude fallback (only if UneeQ absent or failed)
+      # ── Phase 2: Claude fallback (only if Uneeq absent or failed)
       - name: Claude Code Response (fallback)
         if: steps.probe.outputs.available == 'false' || steps.uneeq.outcome == 'failure'
         uses: anthropics/claude-code-action@v1

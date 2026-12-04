@@ -382,13 +382,13 @@ For issues or questions:
 1. Check the troubleshooting sections above
 2. Review container logs: `docker logs miniprem-monitor`
 3. See [MiniPrem Monitor README](../../miniprem-monitor/README.md) for detailed troubleshooting
-4. Contact UneeQ support with logs and error messages
+4. Contact Uneeq support with logs and error messages
 
 ---
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -396,10 +396,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="../images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="../images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="../images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="../images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

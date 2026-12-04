@@ -1,6 +1,6 @@
 """Cover page and watermark generation.
 
-This module handles generation of the PDF cover page with UneeQ branding
+This module handles generation of the PDF cover page with Uneeq branding
 and the watermark CSS for page backgrounds.
 """
 
@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 class CoverPageGenerator:
-    """Generate PDF cover page with UneeQ branding.
+    """Generate PDF cover page with Uneeq branding.
 
     Creates a professional cover page including:
     - Company logo (embedded as base64)
@@ -87,7 +87,7 @@ class CoverPageGenerator:
     </div>
 
     <div class="cover-footer">
-        <p class="cover-copyright">&copy; {current_year} {BRANDING['company_name']}. All rights reserved.</p>
+        <p class="cover-copyright">&copy; {BRANDING['company_name']} Ltd. {current_year}. All rights reserved.</p>
         <p class="cover-website"><a href="https://{BRANDING['website']}">{BRANDING['website']}</a></p>
     </div>
 </div>

@@ -97,21 +97,21 @@ variable "gpu_time_slicing_replicas" {
   }
 }
 
-# UneeQ Configuration
+# Uneeq Configuration
 variable "dhop_url" {
-  description = "UneeQ DHOP URL. US: wss://api.enterprise.uneeq.io:443/signalling-service, EU: wss://api-eu.enterprise.uneeq.io:443/signalling-service"
+  description = "Uneeq DHOP URL. US: wss://api.enterprise.uneeq.io:443/signalling-service, EU: wss://api-eu.enterprise.uneeq.io:443/signalling-service"
   type        = string
   default     = "wss://api.enterprise.uneeq.io:443/signalling-service"
 }
 
 variable "dhop_tenant_id" {
-  description = "UneeQ DHOP tenant ID"
+  description = "Uneeq DHOP tenant ID"
   type        = string
   sensitive   = true
 }
 
 variable "dhop_api_key" {
-  description = "UneeQ DHOP API key"
+  description = "Uneeq DHOP API key"
   type        = string
   sensitive   = true
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phase 3 — NVIDIA GPU operator (host driver already installed) + GPU time-slicing
 # so the NIM/Riva/RAG/Renny pods can share the one Blackwell GPU, + the node label
-# the UneeQ/NVIDIA manifests select on (uneeq.io/node-type=renderer).
+# the Uneeq/NVIDIA manifests select on (uneeq.io/node-type=renderer).
 set -euo pipefail
 log() { printf '\033[1;36m[gpu]\033[0m %s\n' "$*"; }
 export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"

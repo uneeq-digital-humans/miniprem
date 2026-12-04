@@ -1,4 +1,4 @@
-# UneeQ MiniPrem CNS Deployment Guide
+# Uneeq MiniPrem CNS Deployment Guide
 
 ## For Dell Technology Partners
 
@@ -10,7 +10,7 @@
 
 ## Executive Summary
 
-This guide provides Dell ISG partners with complete instructions for deploying UneeQ's digital human platform (MiniPrem) on NVIDIA Cloud Native Stack (CNS). The automated deployment scripts simplify installation on Dell Pro Tower, PowerEdge, and Precision workstations equipped with NVIDIA GPUs.
+This guide provides Dell ISG partners with complete instructions for deploying Uneeq's digital human platform (MiniPrem) on NVIDIA Cloud Native Stack (CNS). The automated deployment scripts simplify installation on Dell Pro Tower, PowerEdge, and Precision workstations equipped with NVIDIA GPUs.
 
 **Key Benefits:**
 - Single-command deployment with automatic hardware detection
@@ -74,7 +74,7 @@ The NVIDIA driver **MUST** be installed before running the deployment script.
 
 **Required Version:** 580.82.x
 
-> **WARNING:** Driver version 580.126.x is **INCOMPATIBLE** with UneeQ digital humans. It breaks NVENC hardware video encoding.
+> **WARNING:** Driver version 580.126.x is **INCOMPATIBLE** with Uneeq digital humans. It breaks NVENC hardware video encoding.
 
 #### Driver Installation for RTX PRO 6000 Blackwell
 
@@ -445,7 +445,7 @@ sudo microk8s kubectl describe nodes | grep nvidia.com/gpu
 
 | Issue Type | Contact |
 |------------|---------|
-| MiniPrem/Renny Software | UneeQ Support |
+| MiniPrem/Renny Software | Uneeq Support |
 | Dell Hardware | Dell Technical Support |
 | NVIDIA Drivers/GPU Operator | NVIDIA Documentation |
 
@@ -519,4 +519,4 @@ sudo microk8s kubectl get pods -n uneeq
 
 ---
 
-*For the latest version of this document and deployment scripts, visit the GitHub repository (https://github.com/uneeq-digital-humans/miniprem) or contact UneeQ support.*
+*For the latest version of this document and deployment scripts, visit the GitHub repository (https://github.com/uneeq-digital-humans/miniprem) or contact Uneeq support.*

@@ -172,7 +172,7 @@ function validate_api_key() {
     # Check if API key is missing or set to placeholder value
     if [ -z "$api_key" ] || [ "$api_key" = "123" ]; then
         echo ""
-        error "UneeQ Platform API key is not configured!"
+        error "Uneeq Platform API key is not configured!"
         echo ""
         echo "The DHOP_APIKEY in docker-compose.env is set to a placeholder value."
         echo "This will cause Renny containers to fail silently when connecting to the platform."
@@ -181,20 +181,20 @@ function validate_api_key() {
         echo "  1. Run the installation script: ./docker/scripts/install_miniprem.sh"
         echo "  2. Manually edit docker/docker-compose.env and set DHOP_APIKEY to your API key"
         echo ""
-        fatal "Please configure your UneeQ API key before setting up multiple Renny instances."
+        fatal "Please configure your Uneeq API key before setting up multiple Renny instances."
     fi
 
     # Check if tenant ID is missing or set to placeholder
     if [ -z "$tenant_id" ] || [ "$tenant_id" = "123" ]; then
         echo ""
-        error "UneeQ Tenant ID is not configured!"
+        error "Uneeq Tenant ID is not configured!"
         echo ""
         echo "The DHOP_TENANTID in docker-compose.env is set to a placeholder value."
         echo ""
-        fatal "Please configure your UneeQ Tenant ID before setting up multiple Renny instances."
+        fatal "Please configure your Uneeq Tenant ID before setting up multiple Renny instances."
     fi
 
-    success "UneeQ API credentials: configured"
+    success "Uneeq API credentials: configured"
 }
 
 ################################################################################

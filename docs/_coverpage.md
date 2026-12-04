@@ -1,7 +1,7 @@
 <!-- _coverpage.md -->
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # MiniPrem <small>1.0</small>
 

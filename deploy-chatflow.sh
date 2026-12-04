@@ -221,20 +221,20 @@ CHATFLOW_ID=$(printf '%s' "$BODY" | jq -r '.id // empty')
 log_success "Created chatflow '${CHATFLOW_NAME}' (ID: ${CHATFLOW_ID})."
 log_info "Open it at ${FLOWISE_URL}/chatflows/${CHATFLOW_ID}"
 
-# UneeQ takes the endpoint base and the chatflow id as TWO separate fields:
+# Uneeq takes the endpoint base and the chatflow id as TWO separate fields:
 #   X-Chat-Endpoint = <host>/api/v1/prediction   (no id)
 #   X-Chat-Id       = <chatflowId>
 # Flowise then serves predictions at POST {X-Chat-Endpoint}/{X-Chat-Id}.
-# NOTE: $FLOWISE_URL is localhost here — UneeQ's cloud cannot reach localhost, so
-# the X-Chat-Endpoint host must be an address reachable from UneeQ.
+# NOTE: $FLOWISE_URL is localhost here — Uneeq's cloud cannot reach localhost, so
+# the X-Chat-Endpoint host must be an address reachable from Uneeq.
 CHAT_ENDPOINT="${FLOWISE_URL}/api/v1/prediction"
 echo
-echo -e "${GREEN}=== COPY INTO THE UneeQ ADMIN PORTAL ===${NC}"
+echo -e "${GREEN}=== COPY INTO THE Uneeq ADMIN PORTAL ===${NC}"
 echo -e "${YELLOW}X-Chat-Endpoint:${NC}    ${CHAT_ENDPOINT}"
 echo -e "${YELLOW}X-Chat-Id:${NC}          ${CHATFLOW_ID}"
 echo
-echo -e "${BLUE}Note:${NC} '${FLOWISE_URL}' is local to this host. UneeQ cannot reach localhost —"
-echo "      set X-Chat-Endpoint's host to an address reachable from UneeQ"
+echo -e "${BLUE}Note:${NC} '${FLOWISE_URL}' is local to this host. Uneeq cannot reach localhost —"
+echo "      set X-Chat-Endpoint's host to an address reachable from Uneeq"
 echo "      (public IP / domain / tunnel), keeping the /api/v1/prediction path, e.g.:"
 echo "      https://<your-host>/api/v1/prediction"
 echo

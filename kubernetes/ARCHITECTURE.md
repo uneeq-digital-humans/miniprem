@@ -19,7 +19,7 @@ Redis is NOT a vector store. It's the "remember within a visit" layer (names,
 preferences, context) so a digital human can hold a coherent conversation.
 
 ### Per-turn flow (`_handle`)
-1. **Parse** `{question, sessionId}` — `sessionId` is the UneeQ conversation thread.
+1. **Parse** `{question, sessionId}` — `sessionId` is the Uneeq conversation thread.
 2. **Redis fetch** — `store.history(sessionId)` → last *N* turns (`LRANGE`).
 3. **System prompt** — `_effective_prompt()`: kiosk-edited persona override (stored
    in Redis) if present, else the ConfigMap persona file.
@@ -59,7 +59,7 @@ Two backend pieces:
 
 ### (a) The WebSocket relay — the proxy
 A **stateless message router** that pairs phone↔kiosk by id. Two options:
-- **UneeQ-hosted** — AWS API-Gateway WebSocket + Lambda.
+- **Uneeq-hosted** — AWS API-Gateway WebSocket + Lambda.
 - **Self-hosted** — the on-box `remote-mic-relay` (`server.js`, dependency-free RFC-6455,
   runs from a ConfigMap on a stock node image; chart in `remote-mic-relay/`).
 

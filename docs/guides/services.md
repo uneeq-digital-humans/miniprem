@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # MiniPrem Services Overview
 
@@ -67,7 +67,7 @@
 
 - **Renny** depends on:
   - Internal speech processing system (built-in)
-  - UneeQ platform for avatar rendering (external)
+  - Uneeq platform for avatar rendering (external)
   - NEW_SPEECH_OVERRIDE environment variable for enhanced speech
 
 - **Flowise** depends on:
@@ -89,7 +89,7 @@
 Each service is configured via environment variables in the Docker Compose file. Key environment variables include:
 
 - **Renny**:
-  - `DHOP_ADDRESS`: UneeQ platform address
+  - `DHOP_ADDRESS`: Uneeq platform address
   - `NEW_SPEECH_OVERRIDE`: Enable internal speech processing (set to 1)
   - `AZURE_REGION` & `AZURE_SPEECH`: Speech service credentials (optional fallback)
 
@@ -138,7 +138,7 @@ These health checks are used to coordinate service startup dependencies.
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -146,10 +146,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

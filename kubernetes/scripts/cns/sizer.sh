@@ -7,7 +7,7 @@
 #   - GPU model and VRAM
 #   - Quality mode (web, miniprem)
 #
-# Note: Resolution is configured per-persona in the UneeQ Admin Portal,
+# Note: Resolution is configured per-persona in the Uneeq Admin Portal,
 #       not in the deployment. This sizer uses 1080p for calculations.
 #
 # Usage:
@@ -213,7 +213,7 @@ generate_config() {
     echo "RENNY_QUALITY_LEVEL=$quality"
     echo "GPU_TIMESLICE_REPLICAS=$rennys_per_gpu"
     echo ""
-    echo "Note: Resolution is configured per-persona in the UneeQ Admin Portal."
+    echo "Note: Resolution is configured per-persona in the Uneeq Admin Portal."
     echo ""
 
     echo "To deploy with these settings:"
@@ -264,7 +264,7 @@ interactive_mode() {
             echo ""
             echo "Quality Mode:"
             echo ""
-            echo "  web      - For standard/stock digital humans (UneeQ stock character maps)"
+            echo "  web      - For standard/stock digital humans (Uneeq stock character maps)"
             echo "  miniprem - For MiniPrem character maps ONLY"
             echo "             ⚠️  Only use if you have MiniPrem-specific character maps"
             echo ""
@@ -340,7 +340,7 @@ interactive_mode() {
     echo ""
     echo "Quality Mode:"
     echo ""
-    echo "  web      - For standard/stock digital humans (UneeQ stock character maps)"
+    echo "  web      - For standard/stock digital humans (Uneeq stock character maps)"
     echo "  miniprem - For MiniPrem character maps ONLY"
     echo "             ⚠️  Only use if you have MiniPrem-specific character maps"
     echo ""
@@ -555,7 +555,7 @@ apply_interactive() {
     echo ""
     echo "Quality Mode:"
     echo ""
-    echo "  web      - For standard/stock digital humans (UneeQ stock character maps)"
+    echo "  web      - For standard/stock digital humans (Uneeq stock character maps)"
     echo "  miniprem - For MiniPrem character maps ONLY"
     echo "             ⚠️  Only use if you have MiniPrem-specific character maps"
     echo ""

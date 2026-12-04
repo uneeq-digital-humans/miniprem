@@ -519,7 +519,7 @@ resource "google_compute_router" "router" {
 # Cloud NAT (outbound internet for private nodes)
 # Required for:
 #   - Pulling container images
-#   - External API calls (UneeQ DHOP)
+#   - External API calls (Uneeq DHOP)
 #   - Software updates
 resource "google_compute_router_nat" "nat" {
   name                               = "${local.cluster_name}-nat"
