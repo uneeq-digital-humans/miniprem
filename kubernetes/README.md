@@ -1,6 +1,6 @@
 <div align="center">
 
-![Uneeq Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/Uneeq+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 # MiniPrem Multi-Cloud Kubernetes Deployment
 
@@ -2083,7 +2083,7 @@ This Kubernetes deployment is part of the MiniPrem platform, licensed under the 
 
 **© Uneeq Ltd. 2026. All rights reserved.**
 
-![Uneeq Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/Uneeq+Logo+Horizontal+CMYK.png)
+<img src="https://res.cloudinary.com/ddownn0ib/image/upload/v1795560596/Uneeq/Uneeq_logo_2026_-_black_purple_2x_kzalez.png" alt="Uneeq" width="220">
 
 **Digital Humans. Unlimited Possibilities.**
 
