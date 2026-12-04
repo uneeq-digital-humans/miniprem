@@ -1,6 +1,6 @@
-"""Translation between the UneeQ/Flowise contract and NVIDIA RAG.
+"""Translation between the Uneeq/Flowise contract and NVIDIA RAG.
 
-Inbound  (UneeQ -> us):  Flowise prediction shape
+Inbound  (Uneeq -> us):  Flowise prediction shape
     { "question": str,
       "history": [ {"type": "human"|"apiMessage", "message": str}, ... ],
       "streaming": bool,
@@ -12,7 +12,7 @@ Outbound (us -> NVIDIA RAG): OpenAI chat-completions shape
       "model": str, "temperature": float, "top_p": float,
       "max_tokens": int, "stream": bool }
 
-The model's reply may contain UneeQ inline tags (e.g. <uneeq:action_wavehello />).
+The model's reply may contain Uneeq inline tags (e.g. <uneeq:action_wavehello />).
 We pass them through verbatim — Renny converts/animates them. Nothing here
 strips or rewrites tags.
 """

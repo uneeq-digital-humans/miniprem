@@ -1,6 +1,6 @@
 # kiosk-ui Helm chart
 
-Packages the **front door** of the UneeQ Dell all-in-one: the kiosk SPA plus the
+Packages the **front door** of the Uneeq Dell all-in-one: the kiosk SPA plus the
 Ingress that reverse-proxies every on-box service through a single host
 (`digitalhuman.miniprem` / `localhost`).
 

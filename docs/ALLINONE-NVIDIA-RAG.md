@@ -1,7 +1,7 @@
-# UneeQ + NVIDIA RAG All-in-One — Build & Deploy Runbook
+# Uneeq + NVIDIA RAG All-in-One — Build & Deploy Runbook
 
 The end-to-end process for producing an ISO that stands up a complete on-box
-UneeQ digital human powered by the local NVIDIA stack: **Renny → NVIDIA NIM
+Uneeq digital human powered by the local NVIDIA stack: **Renny → NVIDIA NIM
 (Gemma) → NVIDIA Riva STT/TTS → NVIDIA RAG → Dell kiosk**, with the kiosk able
 to manage the digital human's prompt and documents — no Flowise, no YAML edits
 for the operator.
@@ -14,7 +14,7 @@ for the operator.
 │   ├─ mic ── Riva STT  → RivaStreamService → /api/asr/v1/stream (ws-proxy)     │
 │   ├─ Settings ▸ "Brain" tab ── RagAdminPanel → adapter /admin (prompt + docs) │
 │   └─ WebRTC ── Renny (renderer + TTS)                                         │
-│                         │ conversation endpoint (set in UneeQ Admin Portal)   │
+│                         │ conversation endpoint (set in Uneeq Admin Portal)   │
 │                         ▼                                                      │
 │  rag-adapter  /prompt/openai  ⇄  NVIDIA RAG  /v1/chat/completions             │
 │   (Flowise-compatible facade, persona prompt, Redis session + prompt store)   │
@@ -58,9 +58,9 @@ NIM (Gemma) → Riva TTS → Riva STT → NVIDIA RAG blueprint → rag-adapter (
 → Phoenix → Renny → websocket-api + Dell kiosk. Re-runnable; set any
 `DEPLOY_*=no` to skip a stage.
 
-### 2. Point UneeQ at the local RAG
+### 2. Point Uneeq at the local RAG
 
-In the **UneeQ Admin Portal**, set the persona's conversation endpoint to:
+In the **Uneeq Admin Portal**, set the persona's conversation endpoint to:
 ```
 http://rag-adapter.uneeq.svc.cluster.local:8085/prompt/openai
 ```
@@ -70,7 +70,7 @@ Renny pulls this per-persona from DHOP; no Helm change needed.
 
 Open the kiosk → Settings (gear) → **Brain** tab:
 - **Personality & Prompt** — rebrand the digital human (name, company, tone).
-  Saved to the adapter (Redis-backed), live on the next message. The UneeQ
+  Saved to the adapter (Redis-backed), live on the next message. The Uneeq
   emoji→animation tag rules stay baked in.
 - **Knowledge Documents** — upload PDFs; ingested into NVIDIA RAG via nv-ingest.
 
@@ -125,7 +125,7 @@ wallpaper flow is unchanged.
   `manifests/vllm-gemma4.yaml`. Validate the NIM image tag/profile on NGC.
 - **Riva-TTS gesture bug** — `<uneeq:action_*>` tags animate on ElevenLabs/Azure
   but are dropped by NVIDIA Riva TTS (Renny/Riva-side, not the adapter — proven
-  by the adapter's gesture round-trip test). Escalate to UneeQ NZ platform team.
+  by the adapter's gesture round-trip test). Escalate to Uneeq NZ platform team.
 - **GPU/VRAM sizing** — Gemma + RAG + Riva + Renny on one card is tight; confirm
   time-slicing + per-NIM VRAM budget. Pin driver 580.82.09 for Blackwell.
 - **Live Renny SSE check** — confirm the adapter's Flowise SSE frames render in

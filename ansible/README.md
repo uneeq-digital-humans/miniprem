@@ -1,6 +1,6 @@
-# UneeQ all-in-one — Ansible deploy (the non-ISO path)
+# Uneeq all-in-one — Ansible deploy (the non-ISO path)
 
-Stand up the entire UneeQ digital-human stack (NIM Gemma LLM, Riva STT/TTS,
+Stand up the entire Uneeq digital-human stack (NIM Gemma LLM, Riva STT/TTS,
 NVIDIA RAG, the RAG/conversation adapter, Phoenix, Renny renderer, the Dell
 kiosk, host-helper) on a customer's own hardware — **without** burning the ISO.
 

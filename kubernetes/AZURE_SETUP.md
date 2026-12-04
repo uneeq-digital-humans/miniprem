@@ -319,7 +319,7 @@ Issue | Description |
 - Workloads requiring 24GB VRAM per pod (rare for Renny)
 - Specific vGPU features required by application
 
-**Important**: Consult with UneeQ support before choosing NVads_A10_v5.
+**Important**: Consult with Uneeq support before choosing NVads_A10_v5.
 
 ### Regional Availability
 
@@ -1078,8 +1078,8 @@ Before running the deployment script, ensure you have:
   - `azure_tenant_id`
   - `azure_client_id`
   - `azure_client_secret`
-  - `dhop_tenant_id` (UneeQ)
-  - `dhop_api_key` (UneeQ)
+  - `dhop_tenant_id` (Uneeq)
+  - `dhop_api_key` (Uneeq)
   - `harbor_username` (Harbor registry robot account)
   - `harbor_password` (Harbor registry robot password)
 - [ ] **VNet CIDR planned** (e.g., `10.20.0.0/16`)

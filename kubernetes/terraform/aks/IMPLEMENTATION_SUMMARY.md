@@ -61,7 +61,7 @@ Successfully implemented complete Azure Kubernetes Service (AKS) Terraform infra
 **NAT Gateway**: Outbound internet for private nodes
 - Container image pulls (Harbor, ACR)
 - Kubernetes API calls
-- External services (UneeQ DHOP)
+- External services (Uneeq DHOP)
 
 ### Authentication
 

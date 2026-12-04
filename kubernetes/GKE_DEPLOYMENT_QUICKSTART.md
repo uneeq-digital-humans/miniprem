@@ -1,6 +1,6 @@
 # Google Cloud GKE Deployment Guide - Complete Walkthrough
 
-This guide walks you through deploying UneeQ MiniPrem (Renny digital humans) on Google Kubernetes Engine (GKE) from start to finish.
+This guide walks you through deploying Uneeq MiniPrem (Renny digital humans) on Google Kubernetes Engine (GKE) from start to finish.
 
 **Timeline**: 1-5 days (mostly waiting for GPU quota approval)
 **Cost**: ~$2,280/month for 10 kiosks (8 hours/day)
@@ -26,8 +26,8 @@ This guide walks you through deploying UneeQ MiniPrem (Renny digital humans) on 
 
 **Before You Start:**
 - [ ] Credit card for Google Cloud billing
-- [ ] UneeQ platform account and credentials
-- [ ] Helm chart file: `renny-chart.tgz` (provided by UneeQ)
+- [ ] Uneeq platform account and credentials
+- [ ] Helm chart file: `renny-chart.tgz` (provided by Uneeq)
 - [ ] Basic terminal/command-line knowledge
 - [ ] macOS, Linux, or Windows with WSL2
 
@@ -325,7 +325,7 @@ cd /path/to/miniprem-2025/kubernetes/
 
 ### Step 2: Place Helm Chart
 
-Copy the `renny-chart.tgz` file provided by UneeQ:
+Copy the `renny-chart.tgz` file provided by Uneeq:
 
 ```bash
 # Copy Helm chart to repository root
@@ -439,18 +439,18 @@ tts:
 2. Create "Speech Service" resource
 3. Copy "Key 1" from "Keys and Endpoint"
 
-#### B. UneeQ Platform Configuration
+#### B. Uneeq Platform Configuration
 
 ```yaml
-# UneeQ Platform Settings
+# Uneeq Platform Settings
 uneeq:
-  personaId: "your-persona-id-here"              # From UneeQ workspace
-  workspaceId: "your-workspace-id-here"          # From UneeQ workspace
-  apiToken: "your-uneeq-api-token"               # From UneeQ platform settings
+  personaId: "your-persona-id-here"              # From Uneeq workspace
+  workspaceId: "your-workspace-id-here"          # From Uneeq workspace
+  apiToken: "your-uneeq-api-token"               # From Uneeq platform settings
 ```
 
-**Get UneeQ Credentials:**
-1. Login to UneeQ Creator: [https://creator.us.uneeq.io](https://creator.us.uneeq.io)
+**Get Uneeq Credentials:**
+1. Login to Uneeq Creator: [https://creator.us.uneeq.io](https://creator.us.uneeq.io)
 2. Select your workspace
 3. Go to Settings → API Tokens
 4. Copy Persona ID and Workspace ID
@@ -593,7 +593,7 @@ kubectl logs -n uneeq-renderer -l app=renderer -f --tail=50
    Renny Pods: 10/10 running
 
 🔗 Next Steps:
-   1. Configure TURN server with UneeQ platform
+   1. Configure TURN server with Uneeq platform
    2. Test digital human connectivity
    3. Scale if needed: ./scripts/scale-gcp.sh 15
 
@@ -689,15 +689,15 @@ cd /path/to/miniprem-2025/kubernetes/
 
 ## 8. Connect Kiosks
 
-### Step 1: Configure UneeQ Platform
+### Step 1: Configure Uneeq Platform
 
-1. **Login to UneeQ Creator:**
+1. **Login to Uneeq Creator:**
    - Go to [https://creator.us.uneeq.io](https://creator.us.uneeq.io)
    - Select your workspace
 
 2. **Configure TURN Server:**
    - Go to Settings → Advanced → WebRTC
-   - Add TURN server details (provided by UneeQ support)
+   - Add TURN server details (provided by Uneeq support)
    - Save configuration
 
 3. **Link Renny Deployment:**
@@ -713,7 +713,7 @@ cd /path/to/miniprem-2025/kubernetes/
 wss://renderer.example.com/ws
 ```
 
-**Test with UneeQ Creator:**
+**Test with Uneeq Creator:**
 1. Go to Digital Humans → Your Persona
 2. Click "Test" button
 3. Should connect and show digital human
@@ -723,7 +723,7 @@ wss://renderer.example.com/ws
 **Each kiosk needs:**
 - Chrome/Edge browser (latest version)
 - 10 Mbps download / 5 Mbps upload (minimum)
-- UneeQ web widget embedded in webpage
+- Uneeq web widget embedded in webpage
 
 **Example HTML for kiosk:**
 ```html
@@ -914,7 +914,7 @@ kubectl delete pods --all -n uneeq-renderer
 **Google Cloud Support:**
 - [https://cloud.google.com/support](https://cloud.google.com/support)
 
-**UneeQ Platform Support:**
+**Uneeq Platform Support:**
 - Email: support@uneeq.com
 - Documentation: [https://docs.uneeq.io](https://docs.uneeq.io)
 

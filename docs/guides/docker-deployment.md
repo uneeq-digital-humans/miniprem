@@ -119,7 +119,7 @@ The easiest way to get started:
 
 # Follow prompts to:
 # 1. Choose installation type (default/full)
-# 2. Configure UneeQ credentials
+# 2. Configure Uneeq credentials
 # 3. Set up services
 ```
 
@@ -128,7 +128,7 @@ The easiest way to get started:
 For more control over the process:
 
 ```bash
-# 1. Configure UneeQ credentials
+# 1. Configure Uneeq credentials
 cat > docker/configuration.dat << EOF
 {
   "customerJWT": "your-jwt-token",
@@ -194,7 +194,7 @@ docker compose -f docker/docker-compose.yml up -d --scale renny=2
 
 | File | Purpose |
 |------|---------|
-| `docker/configuration.dat` | UneeQ platform credentials |
+| `docker/configuration.dat` | Uneeq platform credentials |
 | `docker/docker-compose.yml` | Default services definition |
 | `docker/docker-compose.full.yml` | Full installation services |
 | `docker/docker-compose.monitor.yml` | Monitor-only deployment |
@@ -419,7 +419,7 @@ docker run --rm -v miniprem_flowise_data:/data \
    - Store robot account credentials securely
    - Never commit Harbor credentials to version control
    - Credentials are automatically encrypted in `~/.docker/config.json`
-   - Rotate credentials periodically as recommended by UneeQ
+   - Rotate credentials periodically as recommended by Uneeq
    - For production, use Kubernetes Secrets instead of local Docker credentials
 
 2. **Credential Management**:

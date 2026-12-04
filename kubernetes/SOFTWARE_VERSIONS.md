@@ -113,15 +113,15 @@ Cluster topology defaults: single control-plane node; pod CIDR `192.168.0.0/16`;
 
 ### 4.5 MiniPrem Application
 
-> **Note:** The Renny version below (and everywhere it appears in this repo) is pinned as of **2026-07-08**. UneeQ releases new Renny builds frequently, so this tag can lag the latest release. Contact UneeQ or check `cr.uneeq.io` for the current build before a new deployment.
+> **Note:** The Renny version below (and everywhere it appears in this repo) is pinned as of **2026-07-08**. Uneeq releases new Renny builds frequently, so this tag can lag the latest release. Contact Uneeq or check `cr.uneeq.io` for the current build before a new deployment.
 
 | Component | Version | Source | License | Role |
 |---|---|---|---|---|
-| Renny Helm chart | 0.1428-6654b | Internal registry `cr.uneeq.io` | Commercial (UneeQ) | Digital human renderer deployment |
-| Renny renderer image | `cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b` | Internal registry | Commercial (UneeQ) | Renderer container |
-| Digital Human Interface chart | Floating `:latest` tag in default values | Internal registry | Commercial (UneeQ) | Kiosk UI. Pin to a numbered tag before regulated-environment deployment. |
-| Digital Human WebSocket API chart | Floating `:latest` tag in default values | Internal registry | Commercial (UneeQ) | Edge WebSocket gateway. Pin before regulated-environment deployment. |
-| Digital Human ASR chart | Floating `:latest` tag in default values | Internal registry / NVIDIA NGC | Commercial (UneeQ / NVIDIA) | Speech recognition. Includes `nvcr.io/nim/nvidia/nemotron-asr-streaming:latest`. Pin before regulated-environment deployment. |
+| Renny Helm chart | 0.1428-6654b | Internal registry `cr.uneeq.io` | Commercial (Uneeq) | Digital human renderer deployment |
+| Renny renderer image | `cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b` | Internal registry | Commercial (Uneeq) | Renderer container |
+| Digital Human Interface chart | Floating `:latest` tag in default values | Internal registry | Commercial (Uneeq) | Kiosk UI. Pin to a numbered tag before regulated-environment deployment. |
+| Digital Human WebSocket API chart | Floating `:latest` tag in default values | Internal registry | Commercial (Uneeq) | Edge WebSocket gateway. Pin before regulated-environment deployment. |
+| Digital Human ASR chart | Floating `:latest` tag in default values | Internal registry / NVIDIA NGC | Commercial (Uneeq / NVIDIA) | Speech recognition. Includes `nvcr.io/nim/nvidia/nemotron-asr-streaming:latest`. Pin before regulated-environment deployment. |
 
 ### 4.6 Cluster Namespaces Created
 

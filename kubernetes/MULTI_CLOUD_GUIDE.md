@@ -21,7 +21,7 @@ MiniPrem supports deployment on both AWS EKS and Azure AKS, providing flexibilit
 
 ### What's the Same?
 
-- **Application Stack**: Identical Renny configuration and UneeQ integration
+- **Application Stack**: Identical Renny configuration and Uneeq integration
 - **GPU Operator**: Same NVIDIA GPU Operator for driver management
 - **Kubernetes Version**: Both support Kubernetes 1.28-1.31
 - **Container Runtime**: containerd on both platforms
@@ -557,7 +557,7 @@ ContainerLog
 | **Instance Network Bandwidth** | Up to 10 Gbps | 8 Gbps expected | AWS slightly higher |
 | **Inter-Pod Latency** | ~0.3-0.5ms | ~0.3-0.5ms | Similar within same AZ |
 | **Internet Egress** | Through NAT Gateway | Through Load Balancer | Different architectures |
-| **WebRTC TURN Support** | Excellent | Excellent | Both tested with UneeQ TURN |
+| **WebRTC TURN Support** | Excellent | Excellent | Both tested with Uneeq TURN |
 
 **Verdict**: Network performance is comparable for Renny's WebRTC requirements.
 
@@ -601,7 +601,7 @@ helm get values renny -n uneeq-renderer > renny-values-aws.yaml
 kubectl get pvc --all-namespaces -o yaml > pvc-backup.yaml
 
 # 4. Document external integrations
-# - UneeQ DHOP endpoints
+# - Uneeq DHOP endpoints
 # - TTS service endpoints
 # - Monitoring/alerting webhooks
 # - DNS records
@@ -666,7 +666,7 @@ kubectl run gpu-test --rm -it --restart=Never \
 kubectl logs -n uneeq-renderer -l app=renny --tail=50 | grep "DHOP connected"
 
 # 5. Perform end-to-end test
-# - Create test session via UneeQ dashboard
+# - Create test session via Uneeq dashboard
 # - Verify video streaming works
 # - Test text-to-speech functionality
 # - Monitor for errors in logs
@@ -789,7 +789,7 @@ kubectl get all --all-namespaces -o yaml > azure-aks-backup.yaml
               │                           │
               │                           │
         ┌─────▼──────┐            ┌──────▼──────┐
-        │ UneeQ TURN │            │ UneeQ TURN  │
+        │ Uneeq TURN │            │ Uneeq TURN  │
         │  Americas  │            │   Europe    │
         └────────────┘            └─────────────┘
 ```

@@ -85,9 +85,9 @@ PDF_CONFIG: Dict[str, str] = {
 }
 
 
-# UneeQ company branding
+# Uneeq company branding
 BRANDING: Dict[str, str] = {
-    "company_name": "UneeQ",
+    "company_name": "Uneeq",
     "product_name": "MiniPrem",
     "tagline": "Digital Humans. Unlimited Possibilities.",
     "website": "www.digitalhumans.com",

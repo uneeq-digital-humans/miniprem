@@ -134,7 +134,7 @@ prompt_harbor_credentials() {
     info "Harbor registry credentials required for cr.uneeq.io"
     info "If you don't have Harbor credentials:"
     info "  - Contact: help@uneeq.com"
-    info "  - Or ask your UneeQ representative"
+    info "  - Or ask your Uneeq representative"
     echo
 
     read -p "Enter Harbor robot username (e.g., robot\$customer-name): " harbor_user

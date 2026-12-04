@@ -1559,7 +1559,7 @@ show_manual_driver_commands() {
     echo ""
 
     # Search commands (adapt based on available tools)
-    echo -e "${YELLOW}1. SEARCH for available 580.x drivers (⭐ UneeQ recommended):${NC}"
+    echo -e "${YELLOW}1. SEARCH for available 580.x drivers (⭐ Uneeq recommended):${NC}"
     if command -v skopeo &>/dev/null; then
         echo "   skopeo list-tags docker://nvcr.io/nvidia/driver | grep 580 | grep ubuntu22.04"
     elif command -v curl &>/dev/null; then
@@ -1572,7 +1572,7 @@ show_manual_driver_commands() {
     fi
 
     echo ""
-    echo -e "${YELLOW}2. INSTALL specific driver (⭐ UneeQ recommends 580.82.07):${NC}"
+    echo -e "${YELLOW}2. INSTALL specific driver (⭐ Uneeq recommends 580.82.07):${NC}"
     echo "   helm upgrade --install gpu-operator nvidia/gpu-operator \\"
     echo "     --namespace gpu-operator \\"
     echo "     --set driver.enabled=true \\"
@@ -1614,7 +1614,7 @@ prompt_gpu_driver_choice() {
     echo "" >&2
     echo "Choose driver installation method:" >&2
     echo "" >&2
-    echo -e "  ${GREEN}1)${NC} Install 580.x driver family ${YELLOW}(⭐ HIGHLY RECOMMENDED by UneeQ)${NC}" >&2
+    echo -e "  ${GREEN}1)${NC} Install 580.x driver family ${YELLOW}(⭐ HIGHLY RECOMMENDED by Uneeq)${NC}" >&2
     echo -e "  ${CYAN}2)${NC} Install different driver version (I'll choose manually)" >&2
     echo -e "  ${BLUE}3)${NC} Skip driver installation (I'll install manually later)" >&2
     echo "" >&2
@@ -1697,9 +1697,9 @@ install_gpu_operator() {
 
     case "$user_choice" in
         "580")
-            # User chose 580.x (UneeQ recommended)
+            # User chose 580.x (Uneeq recommended)
             echo ""
-            echo -e "${GREEN}Installing UneeQ recommended NVIDIA driver: 580.82.07${NC}"
+            echo -e "${GREEN}Installing Uneeq recommended NVIDIA driver: 580.82.07${NC}"
             echo ""
 
             # Use known working version directly
@@ -2160,7 +2160,7 @@ show_deployment_summary() {
     echo ""
 
     echo -e "${CYAN}Next Steps:${NC}"
-    echo "  1. Configure your TURN server details with UneeQ"
+    echo "  1. Configure your TURN server details with Uneeq"
     echo "  2. Verify Renny is online and TTS is working properly. TTS API and model values are set in values/renny-values.yaml"
     echo "  3. Scale deployment: ./scripts/scale.sh <desired_count>"
     echo "  4. Monitor cluster: ./scripts/status.sh or Azure Portal > Monitor"
@@ -2236,7 +2236,7 @@ validate_terraform_credentials() {
         echo ""
         echo -e "${CYAN}What will fail:${NC}"
         echo "  • Harbor: Image pull failures (cannot download Renny containers)"
-        echo "  • DHOP: Renny connection failures (cannot connect to UneeQ platform)"
+        echo "  • DHOP: Renny connection failures (cannot connect to Uneeq platform)"
         echo ""
         echo -e "${CYAN}How to fix:${NC}"
         echo ""
@@ -2248,7 +2248,7 @@ validate_terraform_credentials() {
         echo "     harbor_password = \"your-robot-password\""
         echo ""
         echo -e "${YELLOW}2. DHOP Credentials:${NC}"
-        echo "   - Get from UneeQ platform or contact UneeQ support"
+        echo "   - Get from Uneeq platform or contact Uneeq support"
         echo "   - DHOP API Key must be base64 encoded"
         echo "   - Update in: $terraform_file"
         echo "     dhop_tenant_id = \"your-tenant-id-guid\""

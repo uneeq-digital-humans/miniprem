@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Phase 5 — install the NVIDIA NIM Operator (provides the NIMCache/NIMService CRDs
 # that manifests/nim-gemma.yaml needs) then run deploy-allinone.sh for the full
-# UneeQ + NVIDIA stack with Phoenix tracing, NIM NV-FP4 Gemma.
+# Uneeq + NVIDIA stack with Phoenix tracing, NIM NV-FP4 Gemma.
 #
 # REQUIRES creds in /home/admin/migration/creds.conf:
 #   NGC_API_KEY, HARBOR_USERNAME, HARBOR_PASSWORD, PLATFORM_KEY, TENANT_ID

@@ -1,14 +1,14 @@
 # Custom Speech-to-Text (STT) Integration Guide
 
-This guide explains how to integrate your own Speech-to-Text service (such as Azure Speech Services, AWS Transcribe, or any custom STT) with UneeQ digital humans.
+This guide explains how to integrate your own Speech-to-Text service (such as Azure Speech Services, AWS Transcribe, or any custom STT) with Uneeq digital humans.
 
 ## Overview: Understanding STT Options
 
-There are **three ways** to handle speech-to-text with UneeQ:
+There are **three ways** to handle speech-to-text with Uneeq:
 
 | Option | Description | Who handles audio? | Who handles transcription? |
 |--------|-------------|-------------------|---------------------------|
-| **1. UneeQ Built-in STT** | Enable microphone in UneeQ config | UneeQ SDK | UneeQ (Google/Deepgram) |
+| **1. Uneeq Built-in STT** | Enable microphone in Uneeq config | Uneeq SDK | Uneeq (Google/Deepgram) |
 | **2. MiniPrem Whisper** | Use MiniPrem's Whisper service | Your frontend | MiniPrem Whisper container |
 | **3. Custom STT (BYOSTT)** | Bring your own STT provider | Your frontend | Your STT service (Azure, AWS, etc.) |
 
@@ -16,7 +16,7 @@ There are **three ways** to handle speech-to-text with UneeQ:
 
 ## Architecture: How Custom STT Works
 
-When using custom STT, you bypass UneeQ's built-in speech recognition entirely. The flow is:
+When using custom STT, you bypass Uneeq's built-in speech recognition entirely. The flow is:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -41,14 +41,14 @@ When using custom STT, you bypass UneeQ's built-in speech recognition entirely. 
                                             │
                                             ▼
                               ┌─────────────────────────────┐
-                              │     UneeQ Digital Human     │
+                              │     Uneeq Digital Human     │
                               │   Processes text, responds  │
                               └─────────────────────────────┘
 ```
 
 ## Key Concept: The `chatPrompt()` Method
 
-The `chatPrompt()` method is how you send user text to the UneeQ digital human when using custom STT:
+The `chatPrompt()` method is how you send user text to the Uneeq digital human when using custom STT:
 
 ```javascript
 // Send transcribed text to the digital human
@@ -63,15 +63,15 @@ uneeqInstance.chatPrompt(transcribedText, addClosedCaption);
 ```javascript
 // User said "What's the weather today?"
 // Your Azure STT transcribed it
-// Now send it to UneeQ:
+// Now send it to Uneeq:
 uneeqInstance.chatPrompt("What's the weather today?", true);
 ```
 
 ## Step-by-Step Implementation Guide
 
-### Step 1: Configure UneeQ WITHOUT Built-in Microphone
+### Step 1: Configure Uneeq WITHOUT Built-in Microphone
 
-When initializing UneeQ, **do NOT enable the built-in microphone**. The key options are:
+When initializing Uneeq, **do NOT enable the built-in microphone**. The key options are:
 
 ```javascript
 const uneeqInstance = new Uneeq({
@@ -84,7 +84,7 @@ const uneeqInstance = new Uneeq({
     enableVad: false,         // Disable voice activity detection
 
     // Optional: Other common settings
-    showUserInputInterface: false,  // Hide UneeQ's built-in input UI if using your own
+    showUserInputInterface: false,  // Hide Uneeq's built-in input UI if using your own
     showClosedCaptions: true,       // Show captions for DH responses
     layoutMode: 'fullScreen',       // or 'overlay', 'contained'
     autoStart: false,               // Control when session starts
@@ -95,24 +95,24 @@ const uneeqInstance = new Uneeq({
 
 | Option | Value | Why |
 |--------|-------|-----|
-| `enableMicrophone` | `false` | Prevents UneeQ from capturing audio |
-| `enableVad` | `false` | Disables UneeQ's voice activity detection |
-| `showUserInputInterface` | `false` | Optional: Hide UneeQ's input UI if you have your own |
+| `enableMicrophone` | `false` | Prevents Uneeq from capturing audio |
+| `enableVad` | `false` | Disables Uneeq's voice activity detection |
+| `showUserInputInterface` | `false` | Optional: Hide Uneeq's input UI if you have your own |
 
 **What NOT to do:**
 ```javascript
 // DON'T do this if using custom STT
-uneeqInstance.enableMicrophone();  // This enables UneeQ's built-in STT
+uneeqInstance.enableMicrophone();  // This enables Uneeq's built-in STT
 
 // DON'T set these in config
 {
-    enableMicrophone: true,           // This uses UneeQ's Google/Deepgram STT
-    enableVad: true,                  // This enables UneeQ's voice detection
+    enableMicrophone: true,           // This uses Uneeq's Google/Deepgram STT
+    enableVad: true,                  // This enables Uneeq's voice detection
     speechRecognitionProvider: 'deepgram',  // Not needed for custom STT
 }
 ```
 
-**Note:** The `speechRecognitionProvider` option (google/deepgram) only applies when using UneeQ's built-in microphone. For custom STT, you handle transcription yourself, so this option is irrelevant.
+**Note:** The `speechRecognitionProvider` option (google/deepgram) only applies when using Uneeq's built-in microphone. For custom STT, you handle transcription yourself, so this option is irrelevant.
 
 ### Step 2: Capture Audio from the User's Microphone
 
@@ -237,9 +237,9 @@ async function transcribeWithAzureREST(
 }
 ```
 
-### Step 4: Send Transcribed Text to UneeQ
+### Step 4: Send Transcribed Text to Uneeq
 
-When you receive transcribed text from your STT service, send it to UneeQ:
+When you receive transcribed text from your STT service, send it to Uneeq:
 
 ```javascript
 // Complete integration example
@@ -258,7 +258,7 @@ class CustomSTTIntegration {
             (transcribedText: string) => {
                 console.log('User said:', transcribedText);
 
-                // Send to UneeQ digital human
+                // Send to Uneeq digital human
                 this.uneeqInstance.chatPrompt(transcribedText, true);
             },
             // On error
@@ -279,7 +279,7 @@ class CustomSTTIntegration {
 Mute/unmute your microphone when the digital human is speaking to avoid feedback:
 
 ```javascript
-// Listen for UneeQ events
+// Listen for Uneeq events
 window.addEventListener('UneeqMessage', (event) => {
     const msg = event.detail;
 
@@ -329,13 +329,13 @@ export function CustomSTTMicrophone({ uneeqInstance, azureKey, azureRegion }: Cu
             setTranscript(event.result.text);
         };
 
-        // Final results - send to UneeQ
+        // Final results - send to Uneeq
         recognizer.recognized = (_, event) => {
             if (event.result.reason === SpeechSDK.ResultReason.RecognizedSpeech) {
                 const text = event.result.text;
                 setTranscript(text);
 
-                // Send to UneeQ digital human
+                // Send to Uneeq digital human
                 uneeqInstance.chatPrompt(text, true);
 
                 // Clear transcript after sending
@@ -434,8 +434,8 @@ See [Azure Language Support](https://learn.microsoft.com/en-us/azure/ai-services
 
 ### Common Issues
 
-**1. "Connection to UneeQ failed"**
-- Ensure UneeQ session is initialized before calling `chatPrompt()`
+**1. "Connection to Uneeq failed"**
+- Ensure Uneeq session is initialized before calling `chatPrompt()`
 - Check that WebSocket connection is established
 
 **2. "Azure STT not transcribing"**
@@ -446,7 +446,7 @@ See [Azure Language Support](https://learn.microsoft.com/en-us/azure/ai-services
 **3. "Digital human doesn't respond"**
 - Confirm `chatPrompt()` is being called (add console.log)
 - Check if text is empty or just whitespace
-- Verify UneeQ conversation/session is active
+- Verify Uneeq conversation/session is active
 
 **4. "Echo/feedback loop"**
 - Implement auto-mute when DH is speaking (see Step 5)
@@ -472,7 +472,7 @@ recognizer.recognized = (_, event) => {
     });
 
     if (event.result.text) {
-        console.log('[CustomSTT] Sending to UneeQ:', event.result.text);
+        console.log('[CustomSTT] Sending to Uneeq:', event.result.text);
         uneeqInstance.chatPrompt(event.result.text, true);
     }
 };
@@ -580,12 +580,12 @@ uneeqInstance.chatPrompt(transcript, true);
 
 ## Summary
 
-To use custom STT with UneeQ:
+To use custom STT with Uneeq:
 
-1. **Don't enable** UneeQ's built-in microphone (`enableMicrophone: false`)
+1. **Don't enable** Uneeq's built-in microphone (`enableMicrophone: false`)
 2. **Capture audio** yourself using Web Audio API or MediaRecorder
 3. **Send audio** to your STT service (Azure, AWS, Google, etc.)
-4. **Send transcribed text** to UneeQ using `chatPrompt(text, true)`
+4. **Send transcribed text** to Uneeq using `chatPrompt(text, true)`
 5. **Handle DH speaking states** to mute/unmute your microphone
 
 The key method is:
@@ -593,4 +593,4 @@ The key method is:
 uneeqInstance.chatPrompt(transcribedText, true);
 ```
 
-This sends your custom-transcribed text to the UneeQ digital human for processing.
+This sends your custom-transcribed text to the Uneeq digital human for processing.

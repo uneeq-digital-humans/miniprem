@@ -7,7 +7,7 @@ The **Expanded Metrics Dashboard** feature provides comprehensive real-time moni
 **Key Capabilities:**
 - View all 22 Prometheus metrics in a beautiful dashboard
 - Capture metrics snapshots (stored for 1 hour by default)
-- Send metrics to UneeQ support via AWS SNS email
+- Send metrics to Uneeq support via AWS SNS email
 - Real-time WebSocket updates every 12 seconds
 - User-configurable metric preferences (3 inline metrics on container rows)
 - Permission-based data sharing (user consent required)
@@ -64,7 +64,7 @@ AWS_SECRET_ACCESS_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 1. Log into AWS Console → SNS Service
 2. Create new topic: `miniprem-metrics-support` (Standard type)
-3. Subscribe UneeQ support email addresses to the topic
+3. Subscribe Uneeq support email addresses to the topic
 4. Note the Topic ARN for `.env` configuration
 
 #### Create IAM User with Minimal Permissions
@@ -195,9 +195,9 @@ To save metrics to a JSON file for later analysis:
 }
 ```
 
-### 4. Send Metrics to UneeQ Support
+### 4. Send Metrics to Uneeq Support
 
-To send metrics diagnostics to UneeQ support team:
+To send metrics diagnostics to Uneeq support team:
 
 1. Open **Full Metrics Modal**
 2. Click **"💬 Send to Support"** button
@@ -207,7 +207,7 @@ To send metrics diagnostics to UneeQ support team:
    - Email input field
 4. Enter your email address (validated)
 5. Click **"Confirm & Send"**
-6. Metrics are sent via **AWS SNS** to UneeQ support email list
+6. Metrics are sent via **AWS SNS** to Uneeq support email list
 
 **Privacy:**
 - **User consent required** every time (no persistence)
@@ -530,7 +530,7 @@ For issues, questions, or feature requests:
 
 - **Documentation**: `/docs/METRICS_DASHBOARD_SETUP.md`
 - **GitHub Issues**: https://github.com/anthropics/miniprem-2025/issues
-- **UneeQ Support**: support@uneeq.com
+- **Uneeq Support**: support@uneeq.com
 
 ---
 

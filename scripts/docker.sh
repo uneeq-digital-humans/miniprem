@@ -264,7 +264,7 @@ pull_docker_images() {
         error "  • Robot account has been disabled or expired"
         error "  • Robot account lacks required permissions"
         echo ""
-        fatal "Please contact UneeQ Support for further assistance."
+        fatal "Please contact Uneeq Support for further assistance."
     fi
 
     # Pull images for the selected install type

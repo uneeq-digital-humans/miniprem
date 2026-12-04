@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="../images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="../images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="../images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="../images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # Harbor Registry Guide
 
@@ -21,7 +21,7 @@
 
 ## Overview
 
-UneeQ hosts container images for MiniPrem and Renny digital human renderer on a private Harbor registry at `cr.uneeq.io`. The Harbor registry provides a secure, enterprise-grade container image repository with improved cost optimization, enhanced security, and granular access control compared to public Docker Hub registries.
+Uneeq hosts container images for MiniPrem and Renny digital human renderer on a private Harbor registry at `cr.uneeq.io`. The Harbor registry provides a secure, enterprise-grade container image repository with improved cost optimization, enhanced security, and granular access control compared to public Docker Hub registries.
 
 ### Why Harbor Registry?
 
@@ -45,7 +45,7 @@ UneeQ hosts container images for MiniPrem and Renny digital human renderer on a 
 ### Migration from Docker Hub
 
 If you've been pulling MiniPrem or Renny images from Docker Hub, you'll need to:
-1. Request Harbor registry credentials from UneeQ
+1. Request Harbor registry credentials from Uneeq
 2. Update your image references to use `cr.uneeq.io`
 3. Configure Docker/Kubernetes to authenticate with the new registry
 
@@ -53,19 +53,19 @@ If you've been pulling MiniPrem or Renny images from Docker Hub, you'll need to:
 
 ### Robot Account Concept
 
-UneeQ uses "robot accounts" (service accounts) to manage automated container image pulls. Unlike personal user accounts, robot accounts are designed for programmatic use by deployment systems like Docker, Kubernetes, and CI/CD pipelines.
+Uneeq uses "robot accounts" (service accounts) to manage automated container image pulls. Unlike personal user accounts, robot accounts are designed for programmatic use by deployment systems like Docker, Kubernetes, and CI/CD pipelines.
 
 **Robot Account Format**:
 ```
 Username: robot$customer-name
-Password: [secure token provided by UneeQ]
+Password: [secure token provided by Uneeq]
 ```
 
 ### Requesting Credentials
 
 To obtain Harbor registry credentials:
 
-1. **Contact UneeQ Support**:
+1. **Contact Uneeq Support**:
    - Email: `help@uneeq.com`
    - Provide your customer name and deployment environment
    - Request a robot account for harbor access
@@ -437,6 +437,6 @@ For additional help with Harbor registry access or container image issues:
 
 ## License
 
-Copyright © 2025 UneeQ Limited. All rights reserved.
+© Uneeq Ltd. 2026. All rights reserved.
 
-All container images hosted on the Harbor registry are proprietary to UneeQ and subject to the terms of your deployment agreement.
+All container images hosted on the Harbor registry are proprietary to Uneeq and subject to the terms of your deployment agreement.

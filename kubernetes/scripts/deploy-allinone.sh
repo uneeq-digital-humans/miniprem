@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# deploy-allinone.sh — UneeQ + NVIDIA RAG all-in-one Kubernetes deployment.
+# deploy-allinone.sh — Uneeq + NVIDIA RAG all-in-one Kubernetes deployment.
 #
 # Sequences the full on-box stack onto a kubeadm/MicroK8s cluster:
 #
@@ -8,7 +8,7 @@
 #     -> NVIDIA NIM:   Gemma (LLM) + embedding + rerank
 #     -> NVIDIA Riva:  TTS (magpie) + STT (digitalhuman-asr / nemotron + ws-proxy)
 #     -> NVIDIA RAG:   blueprint (rag-server + nv-ingest + Milvus + Elasticsearch)
-#     -> RAG adapter:  UneeQ<->RAG middleware + Redis (session memory + prompt store)
+#     -> RAG adapter:  Uneeq<->RAG middleware + Redis (session memory + prompt store)
 #     -> Phoenix:      LLM/RAG observability
 #     -> Renny:        digital-human renderer (+ TTS)
 #     -> websocket-api + Dell kiosk (digitalhuman-interface, Riva STT)
@@ -96,7 +96,7 @@ HARBOR_PASSWORD="${HARBOR_PASSWORD:-}"
 ELEVENLABS_API_KEY="${ELEVENLABS_API_KEY:-}"
 ELEVENLABS_MODEL_ID="${ELEVENLABS_MODEL_ID:-}"
 DEEPGRAM_API_KEY="${DEEPGRAM_API_KEY:-}"
-# UneeQ DHOP platform creds — Renny authenticates to the UneeQ signalling service
+# Uneeq DHOP platform creds — Renny authenticates to the Uneeq signalling service
 # with these (seed PLATFORM_KEY/TENANT_ID). Without them Renny can't start
 # (CreateContainerConfigError: missing dhop-api-key in the renny secret).
 PLATFORM_KEY="${PLATFORM_KEY:-}"
@@ -263,7 +263,7 @@ stage_rag() {
 
 stage_rag_adapter() {
   [ "$DEPLOY_RAG_ADAPTER" = yes ] || { log "skip RAG adapter"; return; }
-  log "Deploying UneeQ<->RAG adapter (+ Redis session memory + prompt store)"
+  log "Deploying Uneeq<->RAG adapter (+ Redis session memory + prompt store)"
   helm_install rag-adapter "$NAMESPACE" "$K8S_DIR/digitalhuman-rag-adapter/chart" \
     --set rag.baseUrl="http://rag-server.${RAG_NAMESPACE}.svc.cluster.local:8081" \
     --set rag.model="$GEMMA_MODEL" \

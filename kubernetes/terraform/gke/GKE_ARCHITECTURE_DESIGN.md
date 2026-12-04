@@ -317,7 +317,7 @@ resource "google_compute_router" "router" {
 # Cloud NAT (outbound internet for private nodes)
 # Required for:
 #   - Pulling container images
-#   - External API calls (UneeQ DHOP)
+#   - External API calls (Uneeq DHOP)
 #   - Software updates
 resource "google_compute_router_nat" "nat" {
   name                               = "${local.cluster_name}-nat"
@@ -1029,7 +1029,7 @@ Provisioned: /16 = 65,536 IPs (headroom for future scaling)
 
 **Requirements:**
 - Container image pulls (Harbor, GCR, Artifact Registry)
-- External API calls (UneeQ DHOP WebSocket)
+- External API calls (Uneeq DHOP WebSocket)
 - Software updates and package downloads
 
 **Configuration:**
@@ -1224,7 +1224,7 @@ permissions = [
 4. **Ecosystem Integration**
    - Fewer third-party integrations than AWS
    - Different monitoring/logging tools
-   - UneeQ may have less GCP documentation
+   - Uneeq may have less GCP documentation
 
 ---
 

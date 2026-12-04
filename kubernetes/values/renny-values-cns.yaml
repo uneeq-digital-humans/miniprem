@@ -8,7 +8,7 @@
 #   - Simpler node selection (typically single server)
 #
 # IMPORTANT: Conversation platform (Flowise, etc.) is configured in the
-# UneeQ Admin Portal, NOT here. Renny retrieves conversation settings
+# Uneeq Admin Portal, NOT here. Renny retrieves conversation settings
 # from DHOP based on persona configuration.
 
 # PINNED release build + IfNotPresent — the CNS overlay targets the field
@@ -55,12 +55,12 @@ deployment:
                     # AWS all-in-one finding). Raise only on a dedicated Renny GPU.
 
 renderer:
-  # DHOP connection (connects to UneeQ cloud for session orchestration)
+  # DHOP connection (connects to Uneeq cloud for session orchestration)
   # Conversation platform settings (Flowise URL, API keys) are configured
-  # in the UneeQ Admin Portal and retrieved automatically via DHOP.
+  # in the Uneeq Admin Portal and retrieved automatically via DHOP.
   dhop:
-    apiKey: ""  # SET DURING DEPLOYMENT - Get from UneeQ Admin Portal
-    tenantId: ""  # SET DURING DEPLOYMENT - Get from UneeQ Admin Portal
+    apiKey: ""  # SET DURING DEPLOYMENT - Get from Uneeq Admin Portal
+    tenantId: ""  # SET DURING DEPLOYMENT - Get from Uneeq Admin Portal
     url: wss://api.enterprise.uneeq.io:443/signalling-service
 
   launchDarkly:
@@ -68,7 +68,7 @@ renderer:
 
   # TTS Configuration
   # ────────────────────────────────────────────────────────────────────────────
-  # TTS is typically configured PER-PERSONA in the UneeQ Admin Portal.
+  # TTS is typically configured PER-PERSONA in the Uneeq Admin Portal.
   # These values are ONLY needed if you want to set a GLOBAL default
   # for all personas, or for local Riva TTS in air-gapped deployments.
   #
@@ -233,7 +233,7 @@ telemetry:
 
 # --- CNS-Specific: Local LLM via NIM (Full Stack Mode Only) ---
 # These settings are for air-gapped deployments using local LLM inference.
-# The conversation platform URL is configured in the UneeQ Admin Portal.
+# The conversation platform URL is configured in the Uneeq Admin Portal.
 # When using local NIM, set the conversation endpoint in the portal to
 # point to your local NIM service (e.g., http://<server-ip>:8000/v1)
 nim:

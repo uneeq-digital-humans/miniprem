@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bring up the UneeQ + NVIDIA all-in-one appliance.
+# Bring up the Uneeq + NVIDIA all-in-one appliance.
 #   ./up.sh           core stack (renny + gemma + riva + kiosk)
 #   ./up.sh rag       + the NVIDIA RAG blueprint (document retrieval)
 set -euo pipefail

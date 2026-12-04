@@ -17,9 +17,9 @@ cd miniprem/kubernetes
 ```
 
 All image versions are **pinned in each chart's values** — no image flags
-needed anywhere below. Two Harbor credentials (provided by UneeQ):
+needed anywhere below. Two Harbor credentials (provided by Uneeq):
 **robot A** pulls the kiosk-stack images (`dell-isg-containers` project);
-**robot B** pulls the renderer image (separate UneeQ project). The
+**robot B** pulls the renderer image (separate Uneeq project). The
 miniprem-monitor image is public (anonymous pull).
 
 ```bash
@@ -44,7 +44,7 @@ helm install renny ./renny -n uneeq \
 # leave rivaServerAddr empty to use the local riva-tts (magpie) chart instead
 ```
 Single-GPU node: add `--set deployment.replicas=1` (default is appliance
-sizing). UneeQ platform credentials go in its values (secret), never in git.
+sizing). Uneeq platform credentials go in its values (secret), never in git.
 
 ## 3. Speech-to-text — proxy-only mode against YOUR Riva ASR
 
@@ -113,7 +113,7 @@ from starting. Persona IDs, prompts, endpoints, theme: all set at runtime in
 
 | Option | How | Notes |
 |---|---|---|
-| **UneeQ-hosted** (default) | enable in Settings | plug-and-play; 1:1 session mapping |
+| **Uneeq-hosted** (default) | enable in Settings | plug-and-play; 1:1 session mapping |
 | **Self-hosted** | `helm install remote-mic-relay ./remote-mic-relay -n uneeq` | ConfigMap-sourced (no image); bring your own ingress/FQDN; API-key securable |
 
 ## 8. Validate

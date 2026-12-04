@@ -34,12 +34,12 @@ enable_nat_ha = true
 # REQUIRED CREDENTIALS
 # ============================================================================
 
-# DHOP Configuration - obtain from UneeQ
+# DHOP Configuration - obtain from Uneeq
 dhop_tenant_id = ""  # Your DHOP tenant ID
 dhop_api_key = ""    # Your DHOP API key (base64 encoded)
 
 # Harbor registry credentials (robot account)
-# Contact help@uneeq.com or your UneeQ representative to obtain credentials
+# Contact help@uneeq.com or your Uneeq representative to obtain credentials
 # Robot account format: robot$customer-name
 # These credentials are required for pulling Renny container images from Harbor
 harbor_username = "robot$your-customer-name"

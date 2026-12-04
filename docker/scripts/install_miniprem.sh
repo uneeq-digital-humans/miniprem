@@ -137,13 +137,13 @@ $(basename "$0") [OPTIONS]
 Install and configure Renny digital human with internal speech processing on a laptop/kiosk
 
 Options:
-    --platform-address <addr>    UneeQ platform address
-    --platform-key <key>         UneeQ platform API key
+    --platform-address <addr>    Uneeq platform address
+    --platform-key <key>         Uneeq platform API key
     --tenant-id <id>             Tenant ID
     --azure-region <region>      Azure region for speech services
     --azure-speech-key <key>     Azure speech subscription key
     --renny-image <image>        Docker image name for Renny
-    --region <us|eu>             UneeQ region (us or eu, default: us)
+    --region <us|eu>             Uneeq region (us or eu, default: us)
     --deployment-target <type>   Deployment target (hardware or cloud)
     --seed <file>                Load values from a seed file (implies --non-interactive).
                                  See seed.example.env for the full key reference.
@@ -919,7 +919,7 @@ update_docker_compose_for_stt() {
         sed -i '/^### FASTWHISPER BEGIN ###/,/^### FASTWHISPER END ###/s/^  # /  /' "$compose_file"
         sed -i '/^### WHISPER BEGIN ###/,/^### WHISPER END ###/s/^  /  # /' "$compose_file"
     elif [ "$stt_choice" = "3" ]; then
-        # Disable both Whisper and FastWhisper (use UneeQ default STT)
+        # Disable both Whisper and FastWhisper (use Uneeq default STT)
         sed -i '/^### WHISPER BEGIN ###/,/^### WHISPER END ###/s/^  /  # /' "$compose_file"
         sed -i '/^### FASTWHISPER BEGIN ###/,/^### FASTWHISPER END ###/s/^  /  # /' "$compose_file"
     fi
@@ -1150,7 +1150,7 @@ prompt_for_region() {
         return
     fi
     echo ""
-    echo "Select UneeQ region:"
+    echo "Select Uneeq region:"
     echo "1) US (default)"
     echo "2) EU"
     read -p "Enter choice [1-2, default 1]: " region_choice
@@ -1358,7 +1358,7 @@ check_all_values_provided() {
     fi
 
     if [ -z "$PLATFORM_KEY" ]; then
-        warning "UneeQ platform API key is missing"
+        warning "Uneeq platform API key is missing"
         missing=1
     fi
 
@@ -1777,7 +1777,7 @@ setup_flowise_chatflow() {
     cd "$current_dir"
 }
 
-# UneeQ ASCII Logo
+# Uneeq ASCII Logo
 print_logo() {
     echo ""
     echo -e "\e[38;5;208m  #     #  #    #  #######  #######  #######        "
@@ -2162,7 +2162,7 @@ enable_systemd_autostart() {
 
     cat > "$tmp_unit" << EOF
 [Unit]
-Description=MiniPrem (UneeQ Renny + monitor)
+Description=MiniPrem (Uneeq Renny + monitor)
 After=docker.service network-online.target
 Requires=docker.service
 Wants=network-online.target
@@ -2246,7 +2246,7 @@ create_desktop_shortcut() {
 Version=1.0
 Type=Application
 Name=Start MiniPrem
-Comment=Start UneeQ MiniPrem Server
+Comment=Start Uneeq MiniPrem Server
 Exec=bash -c 'cd $PROJECT_ROOT && ./miniprem.sh start; read -p "Press Enter to close..."'
 Icon=utilities-terminal
 Terminal=true
@@ -2712,8 +2712,8 @@ main() {
     if check_all_values_provided; then
         # All values are provided, show summary and confirm
         log_section "Configuration Summary"
-        info "UneeQ platform address: $PLATFORM_ADDRESS"
-        info "UneeQ platform API key: ${PLATFORM_KEY:0:8}****${PLATFORM_KEY: -8}"
+        info "Uneeq platform address: $PLATFORM_ADDRESS"
+        info "Uneeq platform API key: ${PLATFORM_KEY:0:8}****${PLATFORM_KEY: -8}"
         info "Tenant ID: $TENANT_ID"
         info "Renny image name: $RENNY_IMAGE"
         
@@ -2752,7 +2752,7 @@ main() {
             done
         fi
     else
-        PLATFORM_KEY=$(check_and_prompt_for_value "Enter the UneeQ platform API key" "$PLATFORM_KEY" "MINIPREM_SEED_PLATFORM_KEY")
+        PLATFORM_KEY=$(check_and_prompt_for_value "Enter the Uneeq platform API key" "$PLATFORM_KEY" "MINIPREM_SEED_PLATFORM_KEY")
         TENANT_ID=$(check_and_prompt_for_value "Enter the Tenant ID" "$TENANT_ID" "MINIPREM_SEED_TENANT_ID")
 
         # Only prompt for Azure credentials if Azure TTS is selected
@@ -2823,7 +2823,7 @@ main() {
             echo -e "\nChoose your speech-to-text backend (only one will be enabled):"
             echo "1) Whisper (OpenAI, onerahmet/openai-whisper-asr-webservice)"
             echo "2) FastWhisper (GPU-optimized, locally built)"
-            echo "3) Do not use local STT (UneeQ default STT will be used)"
+            echo "3) Do not use local STT (Uneeq default STT will be used)"
             read -p "Enter choice [1-3]: " stt_choice
         fi
 

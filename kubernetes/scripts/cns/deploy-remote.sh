@@ -188,7 +188,7 @@ deploy_with_ssh() {
     info "Executing deployment on remote server..."
     echo ""
     echo "The deployment script will now prompt you for:"
-    echo "  • DHOP API Key and Tenant ID (UneeQ credentials)"
+    echo "  • DHOP API Key and Tenant ID (Uneeq credentials)"
     echo "  • Quality Mode (web for stock digital humans, miniprem for MiniPrem character maps)"
     echo "  • Number of Renny instances to deploy"
     echo ""

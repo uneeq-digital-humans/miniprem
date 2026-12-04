@@ -1,6 +1,6 @@
 """Short-term conversational memory backed by Redis.
 
-Keyed by the UneeQ sessionId so a digital human can remember context within a
+Keyed by the Uneeq sessionId so a digital human can remember context within a
 visit ("my name is Doug" -> later "what's my name?"). If Redis is not
 configured or unreachable, the store degrades to a no-op: conversations still
 work, they just become stateless.

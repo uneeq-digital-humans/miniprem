@@ -1,10 +1,10 @@
-# UneeQ Documentation Design System
+# Uneeq Documentation Design System
 
-This document defines the unified design language used across UneeQ documentation projects (MiniPrem, etc.). The design system follows the official UneeQ brand refresh (March 2023).
+This document defines the unified design language used across Uneeq documentation projects (MiniPrem, etc.). The design system follows the official Uneeq brand refresh (March 2023).
 
 ## Brand Overview
 
-The UneeQ brand (March 2023) emphasizes bold, modern design with a vibrant color palette suitable for digital human platforms and enterprise documentation.
+The Uneeq brand (March 2023) emphasizes bold, modern design with a vibrant color palette suitable for digital human platforms and enterprise documentation.
 
 ## Typography
 
@@ -459,11 +459,11 @@ docs/
 
 ## Version History
 
-- **v2.0** (March 2023): Brand refresh - Official UneeQ colors (Orange #F47C6A, Blue #5F56DA, Pink #FF1888, Yellow #FFB648), Manrope + Inter typography
+- **v2.0** (March 2023): Brand refresh - Official Uneeq colors (Orange #F47C6A, Blue #5F56DA, Pink #FF1888, Yellow #FFB648), Manrope + Inter typography
 - **v1.0** (Previous): Legacy colors and typography system (deprecated)
 
 ## Additional Resources
 
-- [UneeQ Brand Guidelines](https://www.digitalhumans.com) - Official brand source
+- [Uneeq Brand Guidelines](https://www.digitalhumans.com) - Official brand source
 - [Google Fonts](https://fonts.google.com) - Manrope and Inter font families
 - [WCAG Accessibility Standards](https://www.w3.org/WAI/WCAG21/quickref/) - Contrast and accessibility guidelines

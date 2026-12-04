@@ -297,7 +297,7 @@ MiniPrem is a multi-deployment digital human platform with two main architecture
 
 ### Docker Architecture (Local Development)
 - **MiniPrem Monitor**: Real-time container and Kubernetes monitoring dashboard (port 3001)
-- **Renny**: Digital human renderer with internal speech processing (UneeQ integration)
+- **Renny**: Digital human renderer with internal speech processing (Uneeq integration)
 - **vLLM**: LLM inference server (Gemma4/Mistral models)
 - **Flowise**: Workflow automation and LLM integration
 - **Grafana/Prometheus**: Monitoring and metrics (Grafana on port 3002)
@@ -338,7 +338,7 @@ MiniPrem is a multi-deployment digital human platform with two main architecture
 - `docker/docker-compose.full.yml`: Full install services (all services including monitor)
 - `docker/docker-compose.yml`: Default install services (Renny + monitor)
 - `docker/docker-compose.monitor.yml`: Standalone monitor for Kubernetes monitoring
-- `docker/configuration.dat`: UneeQ platform credentials (JSON format)
+- `docker/configuration.dat`: Uneeq platform credentials (JSON format)
 - `.miniprem_install_type`: Current installation type (default/full)
 - `miniprem-monitor/`: Complete monitoring application (Next.js + FastAPI in single Docker image)
 
@@ -369,7 +369,7 @@ miniprem-2025/
 │   ├── docker-compose.full.yml  # Full services stack
 │   ├── docker-compose.yml  # Basic services
 │   ├── docker-compose.monitor.yml  # Standalone monitor
-│   └── configuration.dat   # UneeQ credentials
+│   └── configuration.dat   # Uneeq credentials
 ├── miniprem-monitor/       # Monitoring application
 │   ├── backend/           # FastAPI backend
 │   ├── frontend/          # Next.js frontend
@@ -588,7 +588,7 @@ kubectl delete pods --all -n uneeq-renderer
 - Check container health: `docker ps -a`
 - View specific logs: `docker logs <container>`
 - Verify GPU: `nvidia-smi`
-- Check UneeQ config: `cat docker/configuration.dat`
+- Check Uneeq config: `cat docker/configuration.dat`
 
 ### Kubernetes Issues
 - Check pod status: `kubectl get pods -n uneeq-renderer`
@@ -654,7 +654,7 @@ kubectl delete pods --all -n uneeq-renderer
 - Network policies configured for WebRTC/TURN traffic
 - Kubernetes secrets for credential management
 - IRSA for pod-level AWS permissions
-- Docker registry authentication required for UneeQ images
+- Docker registry authentication required for Uneeq images
 
 ## Workflow Modes: Plan vs Build
 

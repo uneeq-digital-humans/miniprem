@@ -352,7 +352,7 @@ renny-second:
 
 All instances share:
 - Same Docker image
-- Same configuration.dat (UneeQ credentials)
+- Same configuration.dat (Uneeq credentials)
 - Same environment variables
 - Same volumes
 

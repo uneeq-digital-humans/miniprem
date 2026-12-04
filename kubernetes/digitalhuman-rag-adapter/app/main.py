@@ -1,7 +1,7 @@
-"""UneeQ <-> NVIDIA RAG adapter.
+"""Uneeq <-> NVIDIA RAG adapter.
 
 A Flowise-prediction-compatible facade in front of the NVIDIA RAG server so the
-UneeQ Admin Portal can point a persona's conversation endpoint straight at the
+Uneeq Admin Portal can point a persona's conversation endpoint straight at the
 local RAG stack and drop Flowise. Renny still owns TTS and animates the inline
 <uneeq:...> tags the model emits.
 
@@ -52,7 +52,7 @@ from .translate import (
 logging.basicConfig(level=settings.log_level.upper())
 log = logging.getLogger("rag-adapter")
 
-app = FastAPI(title="UneeQ NVIDIA RAG Adapter", version="0.2.0")
+app = FastAPI(title="Uneeq NVIDIA RAG Adapter", version="0.2.0")
 
 # CORS: the kiosk may call the conversation proxy / admin API cross-origin when the
 # adapter is reached at an absolute URL (e.g. http://localhost:8085 from a kiosk
@@ -449,7 +449,7 @@ async def chat_completions_proxy(request: Request):
     stream = bool(body.get("stream"))
 
     # ---- Shared session memory (same Redis window the /prompt path uses) ----
-    # The kiosk sends x-session-id (the UneeQ session id its STT/speak flow uses),
+    # The kiosk sends x-session-id (the Uneeq session id its STT/speak flow uses),
     # so merging the remembered window here gives typed /v1 chat and the Renny
     # voice path ONE conversation: a name given by voice is known to typed chat
     # and vice versa. Turns the client already re-sent are deduped by exact
@@ -1445,7 +1445,7 @@ def _friendly_gpu_proc(pid: str, raw: str) -> str:
     if "vllm" in n or "enginecore" in n:
         return "VLLM Engine Core"
     if "renny" in n:
-        return "UneeQ Digital Human (Renny)"
+        return "Uneeq Digital Human (Renny)"
     if "triton" in n:
         cmd = _proc_cmdline(pid)
         if "magpie" in cmd or "tts" in cmd:

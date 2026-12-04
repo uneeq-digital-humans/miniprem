@@ -16,7 +16,7 @@ log = logging.getLogger("rag-adapter.prompt")
 
 _FALLBACK = (
     "You are a friendly digital human. Speak naturally and concisely. "
-    "You are rendered as a CGI face, so express yourself with UneeQ inline "
+    "You are rendered as a CGI face, so express yourself with Uneeq inline "
     "tags such as <uneeq:action_wavehello /> and <uneeq:emotion_joy_normal />."
 )
 

@@ -24,7 +24,7 @@ echo "🔧 Installing Docker Compose..."
 sudo curl -L "https://github.com/docker/compose/releases/download/v2.24.5/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 sudo chmod +x /usr/local/bin/docker-compose
 
-# Install NVIDIA drivers 580.82.09 (UneeQ recommended good version)
+# Install NVIDIA drivers 580.82.09 (Uneeq recommended good version)
 echo "🎮 Installing NVIDIA Driver 580.82.09..."
 sudo apt-get install -y linux-headers-$(uname -r)
 wget https://us.download.nvidia.com/XFree86/Linux-x86_64/580.82.09/NVIDIA-Linux-x86_64-580.82.09.run
@@ -78,5 +78,5 @@ echo "4. Test single Renny container"
 echo "5. Test multiple Renny containers for GPU pegging"
 echo ""
 echo "📝 Branch checked out: fix/renny-vulkan-driver-580-rtx5090-support"
-echo "🔧 Driver version: 580.82.09 (UneeQ recommended)"
+echo "🔧 Driver version: 580.82.09 (Uneeq recommended)"
 echo ""

@@ -1,12 +1,12 @@
 # Renny Helm values
-# Image is pulled from UneeQ's Harbor registry (cr.uneeq.io)
+# Image is pulled from Uneeq's Harbor registry (cr.uneeq.io)
 # Contact help@uneeq.com for Harbor robot account credentials
 #
 # IMPORTANT: Conversation platform (Flowise, etc.) is configured in the
-# UneeQ Admin Portal, NOT here. Renny retrieves conversation settings
+# Uneeq Admin Portal, NOT here. Renny retrieves conversation settings
 # from DHOP based on persona configuration.
 
-# Rolling UneeQ enterprise build. imagePullPolicy: Always ensures each rollout
+# Rolling Uneeq enterprise build. imagePullPolicy: Always ensures each rollout
 # re-pulls the newest enterprise-latest. To freeze, pin e.g. 0.1428-6654b +
 # set imagePullPolicy: IfNotPresent.
 image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
@@ -77,7 +77,7 @@ renderer:
     proxyUrl: ""
   
   unrealEngine:
-    config: ""  # Base64 encoded UneeQ's Unreal Engine SDK licence file
+    config: ""  # Base64 encoded Uneeq's Unreal Engine SDK licence file
     # Command line arguments for Unreal Engine (from docker-compose.yml)
     args:
       - "/Game/Live_Levels/BlankScene"

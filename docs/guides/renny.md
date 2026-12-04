@@ -4,7 +4,7 @@ This guide covers the Renny digital human component of the MiniPrem platform, wh
 
 ## Overview
 
-Renny is a digital human avatar powered by UneeQ's technology that provides a visual interface for AI interactions. It features an advanced internal speech processing system that handles facial animations, lip synchronization, and gesture capabilities to create a more engaging conversational experience with improved reliability and performance.
+Renny is a digital human avatar powered by Uneeq's technology that provides a visual interface for AI interactions. It features an advanced internal speech processing system that handles facial animations, lip synchronization, and gesture capabilities to create a more engaging conversational experience with improved reliability and performance.
 
 ## Accessing Renny
 
@@ -16,7 +16,7 @@ Renny is a digital human avatar powered by UneeQ's technology that provides a vi
 The Renny component interacts with several other services:
 
 1. **Internal Speech Processing**: Built-in system converts audio to facial animations
-2. **UneeQ Platform**: Manages the digital human rendering
+2. **Uneeq Platform**: Manages the digital human rendering
 3. **Azure Speech Services**: Optional fallback for text-to-speech capabilities
 
 ## Configuration
@@ -25,18 +25,18 @@ The Renny component interacts with several other services:
 
 The primary configuration for Renny is stored in `docker/configuration.dat`, which includes:
 
-- **Server**: The UneeQ server endpoint
-- **TenantId**: Your UneeQ tenant identifier
-- **JWSSecret**: Authentication token for UneeQ services
+- **Server**: The Uneeq server endpoint
+- **TenantId**: Your Uneeq tenant identifier
+- **JWSSecret**: Authentication token for Uneeq services
 
 ### Environment Variables
 
 Key environment variables in `docker/docker-compose.env`:
 
 - **NEW_SPEECH_OVERRIDE**: Enable internal speech processing (set to 1)
-- **DHOP_ADDRESS**: UneeQ platform address
-- **DHOP_APIKEY**: UneeQ platform API key
-- **DHOP_TENANTID**: UneeQ tenant ID
+- **DHOP_ADDRESS**: Uneeq platform address
+- **DHOP_APIKEY**: Uneeq platform API key
+- **DHOP_TENANTID**: Uneeq tenant ID
 - **AZURE_REGION**: Azure region for speech services (optional fallback)
 - **AZURE_SPEECH**: Azure speech service key (optional fallback)
 
@@ -125,7 +125,7 @@ Internal speech processing parameters can be controlled via environment variable
    - Verify NEW_SPEECH_OVERRIDE is set to 1
 
 3. **Connection Issues**:
-   - Verify UneeQ platform connectivity
+   - Verify Uneeq platform connectivity
    - Check network settings and firewall rules
 
 4. **Audio-Visual Sync Problems**:

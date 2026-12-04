@@ -47,7 +47,7 @@ ANSIBLE_DIR="$KUBERNETES_DIR/ansible"
 BOLD='\033[1m'
 NC='\033[0m'
 
-# Orange gradient colors for UneeQ logo
+# Orange gradient colors for Uneeq logo
 
 info() { echo "ℹ️  $*"; }
 success() { echo "✅ $*"; }
@@ -55,7 +55,7 @@ warning() { echo "⚠️  $*"; }
 error() { echo "❌ $*"; }
 
 ################################################################################
-# UneeQ Logo
+# Uneeq Logo
 ################################################################################
 
 print_logo() {
@@ -291,7 +291,7 @@ CNS_K8S_TYPE='$(escape_single_quote "$CNS_K8S_TYPE")'
 HARBOR_USERNAME='$(escape_single_quote "$HARBOR_USERNAME")'
 HARBOR_PASSWORD='$(escape_single_quote "$HARBOR_PASSWORD")'
 
-# UneeQ Platform Credentials
+# Uneeq Platform Credentials
 DHOP_APIKEY='$(escape_single_quote "$DHOP_APIKEY")'
 DHOP_TENANTID='$(escape_single_quote "$DHOP_TENANTID")'
 UNEEQ_REGION='$(escape_single_quote "$UNEEQ_REGION")'
@@ -420,7 +420,7 @@ prompt_harbor_credentials() {
     echo ""
     echo "If you don't have Harbor credentials:"
     echo "  - Contact: help@uneeq.com"
-    echo "  - Or ask your UneeQ representative"
+    echo "  - Or ask your Uneeq representative"
     echo ""
 
     # Check if we have saved credentials
@@ -474,7 +474,7 @@ ensure_harbor_credentials() {
 
     error "Failed to authenticate with Harbor after $max_attempts attempts"
     echo ""
-    echo "Please verify your credentials with your UneeQ representative."
+    echo "Please verify your credentials with your Uneeq representative."
     exit 1
 }
 
@@ -485,10 +485,10 @@ ensure_harbor_credentials() {
 prompt_for_region() {
     echo "
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                     UneeQ Region Selection                                   │
+│                     Uneeq Region Selection                                   │
 └─────────────────────────────────────────────────────────────────────────────┘
 "
-    echo "Select your UneeQ platform region:"
+    echo "Select your Uneeq platform region:"
     echo ""
     echo "  1) US (api.enterprise.uneeq.io)"
     echo "  2) EU (api-eu.enterprise.uneeq.io)"
@@ -521,19 +521,19 @@ prompt_for_region() {
 }
 
 ################################################################################
-# UneeQ Platform Credentials (DHOP)
+# Uneeq Platform Credentials (DHOP)
 ################################################################################
 
 prompt_dhop_credentials() {
     echo "
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                     UneeQ Platform Credentials                               │
+│                     Uneeq Platform Credentials                               │
 └─────────────────────────────────────────────────────────────────────────────┘
 "
-    echo "Enter your UneeQ platform credentials from the Admin Portal."
+    echo "Enter your Uneeq platform credentials from the Admin Portal."
     echo ""
     echo "To find these values:"
-    echo "  1. Log in to the UneeQ Admin Portal"
+    echo "  1. Log in to the Uneeq Admin Portal"
     echo "  2. Go to Settings → API Keys"
     echo "  3. Copy the API Key and Tenant ID"
     echo ""
@@ -563,7 +563,7 @@ prompt_dhop_credentials() {
         fi
     done
 
-    success "UneeQ platform credentials configured"
+    success "Uneeq platform credentials configured"
     echo ""
 }
 
@@ -586,7 +586,7 @@ prompt_tts_provider() {
     echo "     AI-powered voices with natural speech"
     echo ""
     echo "  3) RIME"
-    echo "     UneeQ partner TTS service"
+    echo "     Uneeq partner TTS service"
     echo ""
 
     if [[ "$CNS_INSTALL_MODE" == "full" ]]; then
@@ -699,7 +699,7 @@ configure_elevenlabs_tts() {
 configure_rime_tts() {
     echo ""
     echo "Configure RIME:"
-    echo "  Contact your UneeQ representative for RIME credentials"
+    echo "  Contact your Uneeq representative for RIME credentials"
     echo ""
 
     if [[ -n "$RIME_API_KEY" ]]; then
@@ -920,7 +920,7 @@ prompt_for_quality_level() {
     echo "        character maps. Standard digital humans should use Web quality."
     echo ""
     echo "  2) Web (Standard Quality)"
-    echo "     - For standard/stock digital humans (UneeQ stock character maps)"
+    echo "     - For standard/stock digital humans (Uneeq stock character maps)"
     echo "     - More concurrent Rennys per GPU"
     echo ""
 
@@ -2298,7 +2298,7 @@ prompt_for_telemetry_consent() {
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          MiniPrem Telemetry Notice                           │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ This installation sends anonymous usage data to UneeQ:                       │
+│ This installation sends anonymous usage data to Uneeq:                       │
 │                                                                             │
 │ ✓ Installation notification (one-time)                                      │
 │ ✓ Heartbeat every 15 minutes to monitor uptime                              │
@@ -2311,7 +2311,7 @@ prompt_for_telemetry_consent() {
 │                                                                             │
 │ We DO NOT collect:                                                          │
 │   ✗ IP addresses, hostnames, or network identifiers                         │
-│   ✗ UneeQ credentials, API keys, or tokens                                  │
+│   ✗ Uneeq credentials, API keys, or tokens                                  │
 │   ✗ Conversation data or chat history                                       │
 │   ✗ Any content processed by Renny                                          │
 │   ✗ Customer information                                                    │
@@ -2374,7 +2374,7 @@ verify_deployment() {
 ################################################################################
 
 main() {
-    # Show UneeQ logo first
+    # Show Uneeq logo first
     print_logo
 
     echo "
@@ -2448,7 +2448,7 @@ main() {
         fi
     fi
 
-    # UneeQ platform credentials (DHOP API key and Tenant ID)
+    # Uneeq platform credentials (DHOP API key and Tenant ID)
     if [[ -z "$DHOP_APIKEY" ]] || [[ -z "$DHOP_TENANTID" ]]; then
         prompt_dhop_credentials
     else

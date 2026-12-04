@@ -1,6 +1,6 @@
 <div align="center">
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+![Uneeq Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/Uneeq+Logo+Horizontal+CMYK.png)
 
 # MiniPrem Multi-Cloud Kubernetes Deployment
 
@@ -149,7 +149,7 @@ See [MULTI_CLOUD_GUIDE.md](./MULTI_CLOUD_GUIDE.md) for detailed comparison.
 3. **Terraform** >= 1.0 (see installation below)
 4. **kubectl** >= 1.28
 5. **Helm** >= 3.0
-6. **Harbor** account with access to UneeQ repositories
+6. **Harbor** account with access to Uneeq repositories
 7. **Renny Helm chart** (renny-chart.tar file)
 
 #### Install Required Tools
@@ -413,7 +413,7 @@ mv renny-*.tgz renny-chart.tgz
 ```
 
 **Pre-built Chart** (Alternative):
-If you have a pre-built `renny-chart.tgz` file from UneeQ, place it directly in the `kubernetes/` directory and the deployment script will use it.
+If you have a pre-built `renny-chart.tgz` file from Uneeq, place it directly in the `kubernetes/` directory and the deployment script will use it.
 
 ### Step 3: Deploy
 
@@ -581,7 +581,7 @@ This diagram shows the complete AWS EKS infrastructure including networking, nod
 flowchart TB
     %% External entities
     User[👤 User]
-    TURN[🔄 UneeQ TURN Servers<br/>NAT Traversal]
+    TURN[🔄 Uneeq TURN Servers<br/>NAT Traversal]
     DHOP[☁️ DHOP Services<br/>api.enterprise.uneeq.io]
     
     %% AWS Infrastructure
@@ -672,7 +672,7 @@ This diagram shows the data flow during an active digital human session:
 ```mermaid
 sequenceDiagram
     participant User as 👤 User Browser
-    participant TURN as 🔄 UneeQ TURN
+    participant TURN as 🔄 Uneeq TURN
     participant Renny as 🤖 Renny Pod
     participant DHOP as ☁️ DHOP API
     
@@ -1950,7 +1950,7 @@ For issues specific to:
 - **Infrastructure**: Check Terraform state and AWS Console
 - **Kubernetes**: Use `kubectl describe` and `kubectl logs`
 - **GPU**: Check NVIDIA GPU Operator logs
-- **Renny**: Contact UneeQ support with pod logs
+- **Renny**: Contact Uneeq support with pod logs
 
 ## 🔄 Updates and Maintenance
 
@@ -2081,9 +2081,9 @@ This Kubernetes deployment is part of the MiniPrem platform, licensed under the 
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-![UneeQ Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/UneeQ+Logo+Horizontal+CMYK.png)
+![Uneeq Logo](https://presales.services.uneeq.io/uneeq-internal/assets/logos/Uneeq+Logo+Horizontal+CMYK.png)
 
 **Digital Humans. Unlimited Possibilities.**
 

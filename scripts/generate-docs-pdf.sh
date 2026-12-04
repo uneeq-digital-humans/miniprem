@@ -3,7 +3,7 @@
 # MiniPrem Documentation PDF Generator
 # =============================================================================
 # Generates professional PDF documentation from MiniPrem markdown files
-# with UneeQ branding, category filtering, and enterprise-quality formatting.
+# with Uneeq branding, category filtering, and enterprise-quality formatting.
 #
 # Usage:
 #   ./scripts/generate-docs-pdf.sh [OPTIONS]

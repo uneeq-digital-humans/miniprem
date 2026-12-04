@@ -1,6 +1,6 @@
-"""Unit tests for the UneeQ <-> NVIDIA RAG translation layer.
+"""Unit tests for the Uneeq <-> NVIDIA RAG translation layer.
 
-The headline guarantee: UneeQ inline tags (gestures/emotions) survive the full
+The headline guarantee: Uneeq inline tags (gestures/emotions) survive the full
 round-trip through translation and Flowise SSE re-emission. The Riva-TTS gesture
 bug is downstream of this service; these tests prove the adapter itself is clean.
 """
@@ -17,7 +17,7 @@ from app.translate import (  # noqa: E402
     sse_flowise,
 )
 
-# A real captured UneeQ Direct-Speak payload's prompt text, with a gesture tag.
+# A real captured Uneeq Direct-Speak payload's prompt text, with a gesture tag.
 GESTURE_TEXT = "hey <uneeq:action_wavehello />  hi test again"
 
 

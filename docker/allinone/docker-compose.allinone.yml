@@ -1,4 +1,4 @@
-# UneeQ + NVIDIA all-in-one — single-box Docker Compose appliance.
+# Uneeq + NVIDIA all-in-one — single-box Docker Compose appliance.
 #
 # Everything runs on ONE box; the kiosk's Chrome runs locally too, so every
 # service is reachable at localhost on a fixed port (zero endpoint config, and
@@ -25,7 +25,7 @@
 #   Riva TTS (http/grpc)         :9000 / :50051
 #   Riva STT ws-proxy            :8009
 #   Kiosk (nginx)                :80
-#   Renny: no published ports — dials OUT to UneeQ DHOP (cloud signalling)
+#   Renny: no published ports — dials OUT to Uneeq DHOP (cloud signalling)
 #
 # Conversation tracing: the kiosk calls the LLM via the adapter (:8085), which
 # proxies to the model (adapter LLM_URL) and exports OpenInference spans to Phoenix.
@@ -115,7 +115,7 @@ services:
     restart: unless-stopped
 
   # ----------------------------------------------------------------------- #
-  # Renny — UneeQ digital-human renderer. Dials OUT to DHOP (cloud), so no
+  # Renny — Uneeq digital-human renderer. Dials OUT to DHOP (cloud), so no
   # published ports. GPU + host IPC for Unreal pixel-streaming.
   # ----------------------------------------------------------------------- #
   renny:
@@ -142,7 +142,7 @@ services:
     restart: unless-stopped
 
   # ----------------------------------------------------------------------- #
-  # Kiosk — Dell-branded UneeQ kiosk (built from uneeq-kiosk, served by nginx)
+  # Kiosk — Dell-branded Uneeq kiosk (built from uneeq-kiosk, served by nginx)
   # Conversation config baked in at build (localhost endpoints). Served on :80.
   # ----------------------------------------------------------------------- #
   kiosk:

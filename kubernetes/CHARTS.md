@@ -1,4 +1,4 @@
-# UneeQ Digital-Human Kiosk — Helm Charts (plug-and-play)
+# Uneeq Digital-Human Kiosk — Helm Charts (plug-and-play)
 
 Every component ships as its **own standalone Helm chart**. You can deploy the
 whole stack on one box (all-in-one), or `helm install` only the pieces you need
@@ -22,7 +22,7 @@ installs on its own and every cross-service endpoint is a value you override.
 | **digitalhuman-asr** | `digitalhuman-asr/` | Riva STT NIM **+** browser WS proxy (local **or** external mode) | ✅¹ | `helm install asr ./digitalhuman-asr -n uneeq` |
 | **riva-tts** | `riva-tts/` | Magpie TTS NIM (Riva) | ✅ | `helm install tts ./riva-tts -n uneeq` |
 | **nim-gemma** | `nim-gemma/` | Gemma LLM (NVIDIA NIM) | ✅ | `helm install gemma ./nim-gemma -n nim-models` |
-| **digitalhuman-rag-adapter** | `digitalhuman-rag-adapter/chart/` | UneeQ↔NVIDIA RAG middleware (+optional Redis) | – | `helm install rag-adapter ./digitalhuman-rag-adapter/chart -n uneeq` |
+| **digitalhuman-rag-adapter** | `digitalhuman-rag-adapter/chart/` | Uneeq↔NVIDIA RAG middleware (+optional Redis) | – | `helm install rag-adapter ./digitalhuman-rag-adapter/chart -n uneeq` |
 | **host-helper** | `host-helper/` | Privileged on-box agent (GPU/audio/display/NIM-pull) | ✅² | `helm install host-helper ./host-helper -n uneeq` |
 | **remote-mic-relay** | `remote-mic-relay/` | Phone↔kiosk WebSocket relay (no image build) | – | `helm install relay ./remote-mic-relay -n uneeq` |
 | **miniprem-monitor** | `miniprem-monitor/chart/` | Cluster/GPU health UI | – | `helm install monitor ./miniprem-monitor/chart -n uneeq` |
@@ -70,7 +70,7 @@ producer chart.
 | digitalhuman-rag-adapter | `redis.url` (+`redis.enabled=false`) | Session memory | built-in Redis | (built-in) |
 | digitalhuman-asr | `nemotron.enabled=false` + `proxy.rivaGrpcUrl` | **Riva STT (separate cluster)** | `localhost:50051` sidecar | runs NIM-less; no GPU |
 | renny | `renderer.tts.rivaServerAddr` | **Riva TTS gRPC** | `""` → localhost | `riva-tts` |
-| renny | `renderer.dhop.url` | UneeQ DHOP platform | (required) | n/a (always external) |
+| renny | `renderer.dhop.url` | Uneeq DHOP platform | (required) | n/a (always external) |
 | digitalhuman-interface | `config.stt.rivaUrl` | STT WS endpoint | `http://digitalhuman-asr.miniprem` | – |
 | digitalhuman-interface | `config.conversation.rag.endpoint` / `.searchEndpoint` | RAG (kiosk-owned call) | `http://localhost:8081/v1/*` | – |
 | digitalhuman-interface | `config.conversation.nim.endpoint` | LLM (kiosk-owned call) | `http://localhost:8000/v1/chat/completions` | – |

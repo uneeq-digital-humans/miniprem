@@ -1,7 +1,7 @@
 /*
  * Self-hosted remote-mic relay — dependency-free.
  *
- * A drop-in, on-box replacement for UneeQ's hosted WebSocket relay. It pairs a
+ * A drop-in, on-box replacement for Uneeq's hosted WebSocket relay. It pairs a
  * visitor's phone (the /remote page) with a kiosk by connectionId and forwards
  * messages between them. Implements ONLY the message protocol the kiosk
  * (ActionFactory) and the remote page already speak — see the AWS relay's

@@ -14,7 +14,7 @@ azure_client_id       = "YOUR_SERVICE_PRINCIPAL_CLIENT_ID"
 azure_client_secret   = "YOUR_SERVICE_PRINCIPAL_CLIENT_SECRET"
 
 # ============================================================================
-# REQUIRED: DHOP Configuration (UneeQ Platform)
+# REQUIRED: DHOP Configuration (Uneeq Platform)
 # ============================================================================
 dhop_tenant_id = "YOUR_DHOP_TENANT_ID"
 dhop_api_key   = "YOUR_DHOP_API_KEY"
@@ -22,7 +22,7 @@ dhop_api_key   = "YOUR_DHOP_API_KEY"
 # ============================================================================
 # REQUIRED: Harbor Registry Credentials (Robot Account)
 # ============================================================================
-# Contact help@uneeq.com or your UneeQ representative to obtain credentials
+# Contact help@uneeq.com or your Uneeq representative to obtain credentials
 # Robot account format: robot$customer-name
 # These credentials are required for pulling Renny container images from Harbor
 harbor_username = "robot$your-customer-name"

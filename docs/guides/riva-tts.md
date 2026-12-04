@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # NVIDIA RIVA TTS Integration
 
@@ -117,7 +117,7 @@ RIVA_API_KEY=your-ngc-api-key
 
 ### Admin Portal Settings
 
-Once RIVA is running, configure it in the UneeQ Admin Portal:
+Once RIVA is running, configure it in the Uneeq Admin Portal:
 
 1. Log in to the Admin Portal
 2. Navigate to your persona's **Voice** tab
@@ -173,7 +173,7 @@ For general troubleshooting, see the [MiniPrem Troubleshooting Guide](../trouble
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -181,10 +181,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 

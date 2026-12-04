@@ -1,15 +1,15 @@
 /* ============================================
-   UneeQ Documentation Theme - Unified Design System
+   Uneeq Documentation Theme - Unified Design System
    Based on Kiosk Application styling
    Adapted for Docsify framework
    ============================================ */
 
 /* Import Manrope (headings) and Inter (body) fonts from Google Fonts */
-/* Per UneeQ Brand Guidelines - March 2023 */
+/* Per Uneeq Brand Guidelines - March 2023 */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* UneeQ Brand Colors (March 2023) - Official Brand Guidelines */
+  /* Uneeq Brand Colors (March 2023) - Official Brand Guidelines */
   --uneeq-orange: #F47C6A;          /* Orange - highlighted text and accents */
   --uneeq-primary: #F47C6A;         /* Alias for orange (primary accent) */
   --uneeq-blue: #5F56DA;            /* Blue - hyperlinked text */
@@ -26,7 +26,7 @@
   --uneeq-light-gray: #F8F9FA;      /* Very light gray */
   --uneeq-gray: #6C757D;            /* Medium gray */
 
-  /* Typography (UneeQ Brand Guidelines) */
+  /* Typography (Uneeq Brand Guidelines) */
   --font-heading: 'Manrope', sans-serif;  /* Headings - Manrope Bold */
   --font-body: 'Inter', sans-serif;       /* Body copy - Inter */
 
@@ -97,7 +97,7 @@ body {
 }
 
 /* Typography - Light Mode: Orange for Main Headers, Dark for Body */
-/* Headings use Manrope Bold per UneeQ Brand Guidelines */
+/* Headings use Manrope Bold per Uneeq Brand Guidelines */
 .markdown-section h1,
 .markdown-section h2,
 .markdown-section h3,
@@ -140,7 +140,7 @@ body {
   line-height: 1.3;
 }
 
-/* Body text uses Inter per UneeQ Brand Guidelines */
+/* Body text uses Inter per Uneeq Brand Guidelines */
 .markdown-section p,
 .markdown-section li,
 .markdown-section td,
@@ -350,7 +350,7 @@ pre, code {
   overflow-x: auto;
 }
 
-/* Enhanced Code Blocks with UneeQ Styling */
+/* Enhanced Code Blocks with Uneeq Styling */
 .code-block {
   background: #f7fafc;
   color: #2d3748;

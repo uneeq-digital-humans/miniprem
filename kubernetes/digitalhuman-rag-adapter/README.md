@@ -1,12 +1,12 @@
 # digitalhuman-rag-adapter
 
-A tiny middleware that lets a UneeQ digital human (Renny) converse through the
+A tiny middleware that lets a Uneeq digital human (Renny) converse through the
 local **NVIDIA RAG** stack — and lets us **drop Flowise** from the kiosk path.
 
 It is a **Flowise-prediction-compatible facade** in front of NVIDIA RAG:
 
 ```
-Kiosk ── STT ──► Renny ──(conversation endpoint set in UneeQ Admin Portal)──►  THIS ADAPTER
+Kiosk ── STT ──► Renny ──(conversation endpoint set in Uneeq Admin Portal)──►  THIS ADAPTER
                                                                                    │
                        {question, history, overrideConfig:{sessionId}}             │ translate
                                                                                    ▼
@@ -24,13 +24,13 @@ Renny still owns TTS and animates the inline `<uneeq:action_* />` /
 rewrites those tags** — it passes the model output through verbatim.
 
 ## Why this exists
-- UneeQ/Flowise speaks `POST /prompt/openai` (or `/api/v1/prediction/{id}`) with
+- Uneeq/Flowise speaks `POST /prompt/openai` (or `/api/v1/prediction/{id}`) with
   `{"question", "overrideConfig":{"sessionId"}}`.
 - NVIDIA RAG speaks OpenAI `POST /v1/chat/completions` with `{"messages":[...]}`
   plus `use_knowledge_base` / `collection_name`.
 - The adapter translates both directions (incl. SSE streaming) and adds:
   - **Persona prompt injection** — the digital-human system prompt (identity +
-    emoji→UneeQ-tag rules), mounted from a ConfigMap and **editable from the
+    emoji→Uneeq-tag rules), mounted from a ConfigMap and **editable from the
     kiosk Settings panel** with hot reload (no pod restart).
   - **Redis session memory** — keyed by `sessionId` so the digital human
     remembers context within a visit ("my name is Doug" → later recall).
@@ -61,7 +61,7 @@ helm upgrade --install rag-adapter ./chart -n uneeq \
   --set rag.model=google/gemma-4-26B-A4B-it \
   --set rag.collectionName=multimodal_data
 ```
-Then in the **UneeQ Admin Portal**, set the persona's conversation endpoint to:
+Then in the **Uneeq Admin Portal**, set the persona's conversation endpoint to:
 `http://rag-adapter.uneeq.svc.cluster.local:8085/prompt/openai`
 
 ## Local dev
@@ -72,7 +72,7 @@ RAG_BASE_URL=http://localhost:8081 PROMPT_FILE=prompts/digital-human-system-prom
 ```
 
 ## Tests
-`tests/test_translate.py` proves the headline guarantee: UneeQ inline tags
+`tests/test_translate.py` proves the headline guarantee: Uneeq inline tags
 survive translation + SSE re-emission. Run with `pytest`, or the dependency-free
 smoke check in the repo notes.
 
@@ -84,12 +84,12 @@ smoke check in the repo notes.
 2. **Riva-TTS gesture bug (known, upstream).** Gesture tags animate correctly
    with ElevenLabs/Azure TTS but are dropped on **NVIDIA Riva TTS**. This is a
    Renny/Riva-side issue, *not* this adapter (the tags leave the adapter intact —
-   see tests). Tracked with the UneeQ NZ platform team. Until patched, use
+   see tests). Tracked with the Uneeq NZ platform team. Until patched, use
    ElevenLabs/Azure TTS for the gesture demo path.
 
 ## Alternative pattern (not used here): Direct Speak
 The captured `{"action":"speak","data":{"prompt":"...<uneeq:action_wavehello />..."}}`
-payloads are UneeQ **Direct Speak** (`docs/integrations/direct-speak.md`), where
+payloads are Uneeq **Direct Speak** (`docs/integrations/direct-speak.md`), where
 an orchestrator composes text and pushes it to Renny over the data channel. We
 chose the **Traditional** pattern (Renny calls this endpoint) because the goal is
 to configure the conversation endpoint in the Admin Portal. If we later want

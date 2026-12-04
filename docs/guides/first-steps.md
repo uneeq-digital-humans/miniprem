@@ -1,7 +1,7 @@
 <div align="center">
 
-<img src="../images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="../images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="../images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="../images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 # First Steps: Diagnosing MiniPrem Issues
 
@@ -287,7 +287,7 @@ kubectl exec -n uneeq-renderer <pod-name> -- curl -s http://localhost:8081/healt
     "speech": "error"
   },
   "errors": [
-    "Failed to connect to UneeQ platform",
+    "Failed to connect to Uneeq platform",
     "Speech service initialization failed"
   ]
 }
@@ -372,7 +372,7 @@ kubectl logs <pod-name> -n uneeq-renderer | grep -i "error\|fatal\|failed"
 
 **Example error output:**
 ```
-{"timestamp":"2025-01-08T15:30:45.123Z","log_level":"error","message":"Failed to connect to UneeQ platform: connection timeout"}
+{"timestamp":"2025-01-08T15:30:45.123Z","log_level":"error","message":"Failed to connect to Uneeq platform: connection timeout"}
 {"timestamp":"2025-01-08T15:31:00.456Z","log_level":"error","message":"Speech service unavailable: invalid credentials"}
 ```
 
@@ -460,7 +460,7 @@ Steps to Reproduce:
 
 ## License
 
-The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by UneeQ and is not covered by this license.
+The MiniPrem documentation and installation scripts are open source under the MIT License - see the [LICENSE](../../LICENSE) file for details. Note: The Renny digital human application itself is commercially licensed by Uneeq and is not covered by this license.
 
 ---
 
@@ -468,10 +468,10 @@ The MiniPrem documentation and installation scripts are open source under the MI
 
 <div align="center">
 
-**© 2025 UneeQ. All rights reserved.**
+**© Uneeq Ltd. 2026. All rights reserved.**
 
-<img src="../images/logos/logo-horizontal-color.png" alt="UneeQ Logo" class="logo-light-mode" />
-<img src="../images/logos/logo-white.png" alt="UneeQ Logo" class="logo-dark-mode" />
+<img src="../images/logos/logo-horizontal-color.png" alt="Uneeq Logo" class="logo-light-mode" />
+<img src="../images/logos/logo-white.png" alt="Uneeq Logo" class="logo-dark-mode" />
 
 **Digital Humans. Unlimited Possibilities.**
 
