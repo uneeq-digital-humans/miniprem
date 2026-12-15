@@ -40,10 +40,6 @@ renderer:
     elevenlabsApiKey: ""
     elevenlabsModelId: ""
     elevenlabsOptimizeLatencyLevel: ""
-    # TTS protobuf path ("1"/"0", default "1"). See templates/deployment.yaml:
-    # "0" reverts to the legacy path where portal ElevenLabs settings are ignored.
-    # Keep it a quoted string — an unquoted 0 is falsy and falls back to "1".
-    useProtoApi: "1"
     gcpCredentials: ""
   nvidia:
     visibleDevices: "all"
@@ -52,6 +48,19 @@ renderer:
   # GPU submission serialization; blank = off. A node-local tmpfs path
   # (/run/renny-gpu-lock) turns it on. See docs/CNS-DEPLOYMENT-GUIDE.md.
   gpuLockPath: ""
+  # One lock directory per GPU (a subdirectory of gpuLockPath named after the GPU
+  # the renderer sees). Turn on for servers with more than one GPU: with a single
+  # directory, renderers on different GPUs wait on each other and crash at
+  # session start. Needs gpuLockPath.
+  gpuLockPerGpu: false
+  # Levels to load once at boot so the first session does not stall while the
+  # driver builds shaders. Comma-separated full level paths, for example
+  # /Game/Live_Levels/<LevelName>. Blank = off.
+  pipelineWarmupMaps: ""
+  # Directory on the server where built shaders are kept across renderer
+  # restarts (for example /var/cache/renny-shader-cache). Needed for ray-traced
+  # levels, whose first warm-up takes minutes. Blank = off.
+  shaderCachePath: ""
   inactivityTimeoutSecs: ""   # empty -> template default (600.0)
   qualityLevel: ""            # empty -> template default ("web")
   sdlAudioDriver: ""          # empty -> template default ("pulse")
@@ -87,10 +96,27 @@ resources:
     cpu: 3200m
     memory: 7Gi
 
+# Scheduling. All empty by default, so existing deployments render exactly as before.
+# nodeSelector entries are added to the uneeq.io/node-type selector from deployment.nodeType.
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Health probes. Renny serves /health on port 8082 (confirmed in renderer logs from the
+# August 2026 builds to 0.1778). Leave a probe empty to keep the built-in default in
+# templates/deployment.yaml (its failure thresholds still come from
+# renderer.livenessFailureThreshold / renderer.startupFailureThreshold). Set a full probe
+# spec to replace it, or "enabled: false" to drop it. readinessProbe has no built-in
+# default: none is rendered unless set.
+livenessProbe: {}
+readinessProbe: {}
+startupProbe: {}
+
 service:
   type: ClusterIP
   ports:
-    health: 8081
+    # Renny's health endpoint is on 8082; nothing listens on 8081.
+    health: 8082
     webrtc: 8888
     pixelstream: 8080
 

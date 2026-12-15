@@ -15,8 +15,15 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/proxy-body-size: {{ $ing.proxyBodySize | quote }}
     nginx.ingress.kubernetes.io/proxy-read-timeout: {{ $ing.proxyReadTimeout | quote }}
+    {{- with $ing.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   ingressClassName: {{ $ing.className }}
+  {{- with $ing.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   rules:
     {{- range $h := $ing.hosts }}
     - host: {{ $h | quote }}
@@ -51,6 +58,10 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-read-timeout: {{ $ing.proxyReadTimeout | quote }}
 spec:
   ingressClassName: {{ $ing.className }}
+  {{- with $ing.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   rules:
     {{- range $h := $ing.hosts }}
     - host: {{ $h | quote }}
@@ -91,6 +102,10 @@ metadata:
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
 spec:
   ingressClassName: {{ $ing.className }}
+  {{- with $ing.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   rules:
     {{- range $h := $ing.hosts }}
     - host: {{ $h | quote }}
@@ -100,6 +115,38 @@ spec:
             pathType: Prefix
             backend:
               service: { name: {{ $up.asrProxy.service }}, port: { number: {{ $up.asrProxy.port }} } }
+    {{- end }}
+{{- end }}
+{{- if $routes.relay }}
+---
+# 4) /ws → the remote-mic relay (digitalhuman-websocket-api) on the KIOSK host, path
+#    preserved. Phones scan the QR, load https://<kiosk>/remote/<id> and pair over
+#    wss://<kiosk>/ws: same host and certificate as the kiosk, so there is no second
+#    hostname to publish and no mixed content. ingress-nginx upgrades WebSockets by
+#    itself; long timeouts keep an idle pairing open.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kiosk-ui-relay
+  namespace: {{ $ns }}
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: {{ $ing.className }}
+  {{- with $ing.tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range $h := $ing.hosts }}
+    - host: {{ $h | quote }}
+      http:
+        paths:
+          - path: /ws
+            pathType: Prefix
+            backend:
+              service: { name: {{ $up.relay.service }}, port: { number: {{ $up.relay.port }} } }
     {{- end }}
 {{- end }}
 {{- end }}
