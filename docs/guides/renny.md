@@ -37,6 +37,7 @@ Key environment variables in `docker/docker-compose.env`:
 - **DHOP_ADDRESS**: UneeQ platform address
 - **DHOP_APIKEY**: UneeQ platform API key
 - **DHOP_TENANTID**: UneeQ tenant ID
+- **FRONTEND_RENDERER_PAIRING_KEY**: Key that pairs this renderer with the hosted experience sessions that set the same `frontendRendererPairingKey` (optional). Needs `USE_V2_COORDINATOR` and is only supported on the `renny-renderer:enterprise-latest` image
 - **AZURE_REGION**: Azure region for speech services (optional fallback)
 - **AZURE_SPEECH**: Azure speech service key (optional fallback)
 
