@@ -220,7 +220,7 @@ HTTP 401 on ElevenLabs' voices API at session start.
 
 ```yaml
 # Core settings
-image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
+image: "cr.uneeq.io/uneeq/renny-renderer:0.1778-3ccbd"
 
 deployment:
   totalReplicas: 4        # Number of Renny pods
