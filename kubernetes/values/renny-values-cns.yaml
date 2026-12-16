@@ -11,13 +11,9 @@
 # UneeQ Admin Portal, NOT here. Renny retrieves conversation settings
 # from DHOP based on persona configuration.
 
-# PINNED release build + IfNotPresent — the CNS overlay targets the field
-# appliance, so the APPLIANCE RULE from renny/values.yaml applies: a kiosk
-# restart must come up from its LOCAL image and never depend on registry
-# reachability (with Always, a reboot after kubelet image-GC forced a 12 GB
-# re-download — or bricked the kiosk offline). To track the rolling build on a
-# CONNECTED dev box, override with enterprise-latest + imagePullPolicy: Always.
-image: "cr.uneeq.io/uneeq/renny-renderer:0.1778-3ccbd"
+# IfNotPresent (APPLIANCE RULE): reboots use the local image, so updating means
+# an explicit pull or a numbered tag. Pin a tag to freeze a known-good build.
+image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
 imagePullPolicy: IfNotPresent
 
 # Image pull secret for Harbor registry authentication

@@ -118,7 +118,7 @@ Cluster topology defaults: single control-plane node; pod CIDR `192.168.0.0/16`;
 | Component | Version | Source | License | Role |
 |---|---|---|---|---|
 | Renny Helm chart | 0.1778-3ccbd | Internal registry `cr.uneeq.io` | Commercial (UneeQ) | Digital human renderer deployment |
-| Renny renderer image | `cr.uneeq.io/uneeq/renny-renderer:0.1778-3ccbd` | Internal registry | Commercial (UneeQ) | Renderer container |
+| Renny renderer image | `cr.uneeq.io/uneeq/renny-renderer:enterprise-latest` | Internal registry | Commercial (UneeQ) | Renderer container |
 | Digital Human Interface chart | Floating `:latest` tag in default values | Internal registry | Commercial (UneeQ) | Kiosk UI. Pin to a numbered tag before regulated-environment deployment. |
 | Digital Human WebSocket API chart | Floating `:latest` tag in default values | Internal registry | Commercial (UneeQ) | Edge WebSocket gateway. Pin before regulated-environment deployment. |
 | Digital Human ASR chart | Floating `:latest` tag in default values | Internal registry / NVIDIA NGC | Commercial (UneeQ / NVIDIA) | Speech recognition. Includes `nvcr.io/nim/nvidia/nemotron-asr-streaming:latest`. Pin before regulated-environment deployment. |
