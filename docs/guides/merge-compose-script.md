@@ -147,7 +147,7 @@ Shows detailed debug information about the merge process.
 ```yaml
 services:
   renny:
-    image: cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b
+    image: cr.uneeq.io/uneeq/renny-renderer:enterprise-latest
   flowise:
     image: flowiseai/flowise:latest
 ```

@@ -270,7 +270,7 @@ kubectl create secret docker-registry harbor-credentials \
 
 ```yaml
 # GKE-Specific Overrides
-image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
+image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
 
 # GPU Time-Slicing (GKE Native)
 gpuTimeSlicing:

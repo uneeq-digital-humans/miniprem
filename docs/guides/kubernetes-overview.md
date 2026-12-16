@@ -262,7 +262,7 @@ uid 1000. Blank renders a manifest identical to one built without the feature.
 
 | Requirement | Detail |
 |---|---|
-| Image | Needs `renny-renderer` 0.1428-6654b or newer (the version this repo pins). Older images ignore the setting and run unserialized. |
+| Image | Needs `renny-renderer` 0.1428-6654b or newer. Older images ignore the setting and run unserialized. |
 | Worth it? | Only when `replicasPerGpu` > 1. With one pod per GPU it is a no-op. |
 | Path | Must be node-local tmpfs (so a reboot clears the lock) and not under `/dev/shm`. |
 

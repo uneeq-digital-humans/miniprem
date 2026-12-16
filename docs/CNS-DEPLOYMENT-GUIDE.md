@@ -443,7 +443,7 @@ renderer:
   gpuLockPath: "/run/renny-gpu-lock"   # CNS default; set "" to disable
 ```
 
-Requires `renny-renderer` 0.1428-6654b or newer (the version this repo pins).
+Requires `renny-renderer` 0.1428-6654b or newer.
 Nothing to do on install; on upgrade from an older chart it takes effect on the
 next `helm upgrade`. The chart adds the `hostPath` volume,
 `RENNY_GPU_LOCK_PATH`, the enabling `-ExecCmds` argument, and a root
