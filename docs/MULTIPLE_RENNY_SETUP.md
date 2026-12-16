@@ -185,7 +185,7 @@ once — the script copies `docker-compose.env` to each per-instance env file.
 
 | Item | Detail |
 |---|---|
-| Image | Needs `renny-renderer` 0.1428-6654b or newer (the version this repo pins). Older images ignore the setting and run unserialized. |
+| Image | Needs `renny-renderer` 0.1428-6654b or newer (`enterprise-latest`, which the Docker path pulls, already is). Older images ignore the setting and run unserialized. |
 | Single instance | Leave it off. There is nothing to serialize against. The single-Renny compose files do not set it, and this script is multi-instance only. |
 | Path | Keep `/run/renny-gpu-lock` — the compose bind mount uses that literal path, and `/run` is tmpfs so a reboot clears the lock. |
 | Scope | Serializes Renny against Renny only. vLLM, Whisper and RIME are not covered. |
@@ -732,7 +732,7 @@ Original docker-compose.full.yml (simplified):
 services:
   renny:
     container_name: renny
-    image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
+    image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
     ports:
       - "8080:8080"
       - "8081:8081"
@@ -749,7 +749,7 @@ After adding second instance:
 services:
   renny:
     container_name: renny
-    image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
+    image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
     ports:
       - "8080:8080"
       - "8081:8081"
@@ -761,7 +761,7 @@ services:
 
   renny-second:
     container_name: renny-second
-    image: "cr.uneeq.io/uneeq/renny-renderer:0.1428-6654b"
+    image: "cr.uneeq.io/uneeq/renny-renderer:enterprise-latest"
     ports:
       - "8090:8090"
       - "8091:8091"
