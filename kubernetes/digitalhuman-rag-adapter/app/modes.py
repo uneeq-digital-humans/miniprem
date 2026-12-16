@@ -115,7 +115,9 @@ def load_override() -> None:
     global _override
     try:
         with open(_MODE_FILE) as fh:
-            _override = normalise((json.load(fh) or {}).get("mode")) or None
+            data = json.load(fh)
+        # A valid file holds an object; anything else (array, string, number) is ignored.
+        _override = normalise(data.get("mode")) or None if isinstance(data, dict) else None
     except (OSError, ValueError):
         _override = None
 

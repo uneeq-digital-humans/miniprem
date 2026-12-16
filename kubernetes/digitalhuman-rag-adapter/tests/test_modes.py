@@ -142,3 +142,11 @@ def test_openai_chunk_shape():
     assert j["choices"][0]["delta"] == {"content": "Hel"}
     end = json.loads(openai_chunk("", "m", "id1", finish="stop")[6:])
     assert end["choices"][0] == {"index": 0, "delta": {}, "finish_reason": "stop"}
+
+
+@pytest.mark.parametrize("content", ["[1, 2]", '"rag"', "42", "null", "{not json"])
+def test_load_override_ignores_malformed_file(monkeypatch, tmp_path, content):
+    _cfg(monkeypatch, tmp_path, "rag")
+    (tmp_path / "mode.json").write_text(content)
+    modes.load_override()
+    assert modes._override is None
