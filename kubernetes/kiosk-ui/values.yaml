@@ -67,4 +67,7 @@ ingress:
     monitor: true
     asr: true
     # /ws → remote-mic relay on the kiosk host (QR phone pairing over the kiosk's own TLS).
-    relay: true
+    # OFF by default: the route needs the digitalhuman-websocket-api Service in
+    # `namespace`; without it every /ws request returns 503. Set true on stacks
+    # that deploy the relay (the Dell DAP blueprint sets it from kiosk_remote_mic).
+    relay: false
