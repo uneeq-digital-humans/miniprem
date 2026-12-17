@@ -45,12 +45,19 @@ ingress:
   # Large bodies for idle-video / document uploads through the adapter.
   proxyBodySize: "512m"
   proxyReadTimeout: "600"
+  # Extra annotations on the main kiosk-ui Ingress only, e.g.
+  # cert-manager.io/cluster-issuer: <issuer>. One Ingress owns the certificate;
+  # the proxy Ingresses reuse its secret through `tls`.
+  annotations: {}
+  # TLS for every kiosk Ingress, e.g. [{hosts: [kiosk.example.com], secretName: kiosk-tls}].
+  tls: []
   # Upstreams the proxy paths point at (service name : port in `namespace`).
   upstreams:
     ragAdapter:  { service: rag-adapter,      port: 8085 }   # /rag-admin + /v1
     hostHelper:  { service: host-helper,      port: 8086 }   # /host-admin
     monitor:     { service: miniprem-monitor, port: 3001 }   # /monitor
     asrProxy:    { service: digitalhuman-asr, port: 8000 }   # /api/asr (riva-ws-proxy)
+    relay:       { service: digitalhuman-websocket-api, port: 3001 }   # /ws (QR remote-mic relay)
   # Toggle individual proxy routes. asr is ON: the riva-ws-proxy is deployed and the
   # /api/asr route is required for "Test Voice Transcription" + remote-mic STT.
   routes:
@@ -59,3 +66,8 @@ ingress:
     hostAdmin: true
     monitor: true
     asr: true
+    # /ws → remote-mic relay on the kiosk host (QR phone pairing over the kiosk's own TLS).
+    # OFF by default: the route needs the digitalhuman-websocket-api Service in
+    # `namespace`; without it every /ws request returns 503. Set true on stacks
+    # that deploy the relay (the Dell DAP blueprint sets it from kiosk_remote_mic).
+    relay: false

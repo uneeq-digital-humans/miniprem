@@ -67,6 +67,17 @@ llm:
 # uses the adapter's own Milvus-Lite retrieval. The /v1/chat/completions tracing
 # proxy is independent of this.
 ragMode: "blueprint"
+# Conversation mode for BOTH the platform voice path (/prompt) and the kiosk
+# (/v1/chat/completions):
+#   "llm"            straight to the LLM, no retrieval (lowest latency)
+#   "rag"            through NVIDIA rag-server (ragMode blueprint) or the local
+#                    store (ragMode local), guardrails off
+#   "rag_guardrails" through rag-server with NeMo Guardrails on; needs
+#                    guardrailsAvailable: true (rag-server deployed with guardrails)
+#   ""               legacy: /prompt follows ragMode, /v1 goes straight to the LLM
+# The kiosk can switch at runtime via POST /admin/conversation-mode.
+conversationMode: ""
+guardrailsAvailable: false
 
 # --- Phoenix LLM observability (OpenInference traces from the conversation proxy) ---
 phoenix:
@@ -84,9 +95,31 @@ phoenix:
   # "<machineId>-kiosk-conversations" + every span carries machine.id.
   machineId: ""
 
-# --- Document ingestion (kiosk document manager proxies here) ---
+# --- Document ingestion (kiosk document manager) ---
+# Informational only (NV_INGEST_URL): no adapter code calls nv-ingest directly.
+# NVIDIA RAG 2.6 names the Service rag-nv-ingest.
 nvIngest:
-  url: "http://nv-ingest.advanced-rag.svc.cluster.local:7670"
+  url: "http://rag-nv-ingest.advanced-rag.svc.cluster.local:7670"
+# NVIDIA RAG ingestor-server (INGESTOR_URL). When set, kiosk document upload,
+# list, delete and collection list/create/delete go through it, so they act on
+# the blueprint's vector DB (Elasticsearch by default since 2.6, or Milvus).
+# Empty = the adapter's own Milvus Lite store only (stand-alone kiosk).
+# e.g. "http://ingestor-server.advanced-rag.svc.cluster.local:8082"
+ingestor:
+  url: ""
+
+# --- Install-time kiosk config (served at /admin/kiosk-config) ---
+# Layered UNDER /data/kiosk-defaults.json and the kiosk Settings overrides, so
+# the operator can still change everything on the box.
+kiosk:
+  # kiosk-config fragment, e.g. {websocketUrl: "wss://kiosk.example.com/ws",
+  # remoteMicEnabled: true, remoteMicBaseUrl: "https://kiosk.example.com"}.
+  defaults: {}
+  # Existing Secret holding {"<lang>": "<persona id>", ...} under `key`; each
+  # entry becomes that language's on-prem (miniprem) persona. Empty name = none.
+  personasSecret:
+    name: ""
+    key: "personas"
 
 # --- Admin endpoints (/admin/*) used by the kiosk Settings panel ---
 admin:

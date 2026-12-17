@@ -25,9 +25,21 @@ spec:
         prometheus.io/port: "8080"
         prometheus.io/scrape: "true"
     spec:
+      {{- $nodeSelector := deepCopy (.Values.nodeSelector | default dict) }}
       {{- if .Values.deployment.nodeType }}
+      {{- $_ := set $nodeSelector "uneeq.io/node-type" .Values.deployment.nodeType }}
+      {{- end }}
+      {{- with $nodeSelector }}
       nodeSelector:
-        uneeq.io/node-type: {{ .Values.deployment.nodeType }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
       {{- end }}
       # GPU Operator installs a RuntimeClass named "nvidia" that points
       # containerd at /usr/bin/nvidia-container-runtime. Without this, pods
@@ -42,10 +54,11 @@ spec:
 {{- else }}
       - name: docker-config
 {{- end }}
-      {{- if .Values.renderer.gpuLockPath }}
-      # kubelet creates the hostPath root:root 0755 and fsGroup is a no-op there,
-      # so uid 1000 cannot create the lock file without this chown.
+      {{- if or .Values.renderer.gpuLockPath .Values.renderer.shaderCachePath }}
+      # kubelet creates a hostPath root:root 0755 and fsGroup is a no-op there,
+      # so uid 1000 cannot write to it without this chown.
       initContainers:
+      {{- if .Values.renderer.gpuLockPath }}
       - name: gpu-lock-dir-owner
         image: {{ .Values.image }}
         imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
@@ -61,6 +74,24 @@ spec:
         volumeMounts:
         - name: gpu-lock-dir
           mountPath: {{ .Values.renderer.gpuLockPath | quote }}
+      {{- end }}
+      {{- if .Values.renderer.shaderCachePath }}
+      - name: shader-cache-dir-owner
+        image: {{ .Values.image }}
+        imagePullPolicy: {{ .Values.imagePullPolicy | default "IfNotPresent" }}
+        command: ["/bin/sh", "-c"]
+        args:
+        - 'chown 1000:1000 /opt/renny/gpu-cache || echo "WARN: could not take ownership of the shader cache directory; shaders will be rebuilt on every start"'
+        securityContext:
+          runAsUser: 0
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+        volumeMounts:
+        - name: shader-cache
+          mountPath: /opt/renny/gpu-cache
+      {{- end }}
       {{- end }}
       containers:
       - name: renny
@@ -80,7 +111,24 @@ spec:
             cpu: {{ .Values.resources.limits.cpu }}
             memory: {{ .Values.resources.limits.memory }}
             nvidia.com/gpu: {{ .Values.resources.limits.gpu | default 1 }}
+        {{- if and .Values.renderer.gpuLockPath .Values.renderer.gpuLockPerGpu }}
+        # One lock directory per GPU, named after the GPU this renderer sees, so
+        # renderers on different GPUs of one server do not wait on each other.
+        # With a single lock directory per server, renderers on a 2-GPU server
+        # crash at session start once more than one runs per GPU.
+        command:
+        - /bin/bash
+        - -c
+        - |
+          U=$(nvidia-smi --query-gpu=uuid --format=csv,noheader 2>/dev/null | head -1)
+          export RENNY_GPU_LOCK_PATH="{{ .Values.renderer.gpuLockPath }}/${U:-nogpu}"
+          mkdir -p "$RENNY_GPU_LOCK_PATH"
+          echo "GPU lock directory: $RENNY_GPU_LOCK_PATH"
+          exec /opt/renny/entrypoint.sh "$@"
+        - --
+        {{- else }}
         command: ["/opt/renny/entrypoint.sh"]
+        {{- end }}
         args: ["/Game/Live_Levels/BlankScene", "-RenderOffScreen", "-ResX=1920", "-ResY=1080", "{{ .Values.renderer.extraCmdArgs }}"{{- if .Values.renderer.gpuLockPath }}, "-ExecCmds=r.Renny.GpuSerialization.Enabled 2"{{ end }}]
         env:
         - name: AZURE_REGION
@@ -113,13 +161,6 @@ spec:
           value: {{ .Values.renderer.tts.elevenlabsModelId }}
         - name: ELEVEN_LABS_OPTIMIZE_LATENCY_LEVEL
           value: "{{ .Values.renderer.tts.elevenlabsOptimizeLatencyLevel }}"
-        # TTS protobuf path. Renny reads TTS_USE_PROTO_API; without it Renny
-        # uses the legacy TTS path, which silently drops every Admin-Portal
-        # ElevenLabs setting (model, voice settings, language code,
-        # pronunciation dictionaries) in favour of container env defaults.
-        # On by default; set renderer.tts.useProtoApi: "0" to opt out.
-        - name: TTS_USE_PROTO_API
-          value: {{ .Values.renderer.tts.useProtoApi | default "1" | quote }}
         - name: GOOGLE_APPLICATION_CREDENTIALS
           value: GoogleAuth.json
         - name: INACTIVITY_TIMEOUT_SECS
@@ -174,6 +215,12 @@ spec:
         - name: RENNY_GPU_LOCK_PATH
           value: {{ .Values.renderer.gpuLockPath | quote }}
         {{- end }}
+        {{- if .Values.renderer.pipelineWarmupMaps }}
+        # Levels loaded once at boot, so the first session does not stall while
+        # the driver builds shaders. Comma-separated full level paths.
+        - name: RENNY_PIPELINE_WARMUP_MAPS
+          value: {{ .Values.renderer.pipelineWarmupMaps | quote }}
+        {{- end }}
         {{- if .Values.env }}
         {{- range .Values.env }}
         - name: {{ .name }}
@@ -191,19 +238,52 @@ spec:
         - name: gpu-lock-dir
           mountPath: {{ .Values.renderer.gpuLockPath | quote }}
         {{- end }}
+        {{- if .Values.renderer.shaderCachePath }}
+        - name: shader-cache
+          mountPath: /opt/renny/gpu-cache
+        {{- end }}
+        # Thresholds sized for the first boot after an NVIDIA driver update: the PSO/shader
+        # caches are invalidated and every renderer recompiles them on first boot, which
+        # takes several times longer than a normal boot (worse the more pods cold-boot on
+        # one node). With tighter values kubelet kills renderers mid-compile and the pool
+        # crash-loops; killed pods can also wedge the shared GPU lock segment
+        # (renderer.gpuLockPath) — recovery: scale to 0 and delete the lock files.
+        # Probes: an empty value keeps the built-in default below; a full spec in
+        # livenessProbe / readinessProbe / startupProbe replaces it; enabled: false drops it.
+        {{- $lp := .Values.livenessProbe | default dict }}
+        {{- if not (and (hasKey $lp "enabled") (not $lp.enabled)) }}
         livenessProbe:
+          {{- with omit $lp "enabled" }}
+          {{- toYaml . | nindent 10 }}
+          {{- else }}
           httpGet:
             path: /health
             port: 8082
           timeoutSeconds: 5
-          failureThreshold: 6
+          failureThreshold: {{ .Values.renderer.livenessFailureThreshold | default 40 }}
+          {{- end }}
+        {{- end }}
+        {{- $rp := .Values.readinessProbe | default dict }}
+        {{- if not (and (hasKey $rp "enabled") (not $rp.enabled)) }}
+        {{- with omit $rp "enabled" }}
+        readinessProbe:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- end }}
+        {{- $sp := .Values.startupProbe | default dict }}
+        {{- if not (and (hasKey $sp "enabled") (not $sp.enabled)) }}
         startupProbe:
+          {{- with omit $sp "enabled" }}
+          {{- toYaml . | nindent 10 }}
+          {{- else }}
           httpGet:
             path: /health
             port: 8082
           periodSeconds: 10
-          failureThreshold: 30
+          failureThreshold: {{ .Values.renderer.startupFailureThreshold | default 120 }}
           timeoutSeconds: 2
+          {{- end }}
+        {{- end }}
         tty: true
 {{- if .Values.telemetry.enabled }}
       - name: telemetry
@@ -253,6 +333,12 @@ spec:
         - name: gpu-lock-dir
           hostPath:
             path: {{ .Values.renderer.gpuLockPath | quote }}
+            type: DirectoryOrCreate
+        {{- end }}
+        {{- if .Values.renderer.shaderCachePath }}
+        - name: shader-cache
+          hostPath:
+            path: {{ .Values.renderer.shaderCachePath | quote }}
             type: DirectoryOrCreate
         {{- end }}
 {{- if .Values.telemetry.enabled }}

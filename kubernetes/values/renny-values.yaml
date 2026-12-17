@@ -147,16 +147,16 @@ affinity:
 service:
   type: ClusterIP
   ports:
-    health: 8081
+    health: 8082   # Renny serves /health on 8082
     webrtc: 8888
     pixelstream: 8080
 
-# Health check configuration
+# Health check configuration (Renny serves /health on 8082; these replace the chart's built-in probes)
 livenessProbe:
   enabled: true
   httpGet:
     path: /health
-    port: 8081
+    port: 8082
   initialDelaySeconds: 60
   periodSeconds: 30
   timeoutSeconds: 10
@@ -166,7 +166,7 @@ readinessProbe:
   enabled: true
   httpGet:
     path: /health
-    port: 8081
+    port: 8082
   initialDelaySeconds: 30
   periodSeconds: 10
   timeoutSeconds: 5

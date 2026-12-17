@@ -28,6 +28,8 @@ import json
 import logging
 import os
 import re
+import time
+import uuid
 
 from fastapi import FastAPI, File, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -35,16 +37,20 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 
 import httpx
 
-from . import chunking, embeddings, llm, tracing, vectorstore
+from . import chunking, embeddings, ingestor_client, llm, modes, tracing, vectorstore
 from .config import settings
 from .http_client import close_shared_client, shared_client
 from .prompt import prompt_store
 from .rag_client import complete_chat, stream_chat
 from .sessions import store
 from .translate import (
+    RAG_MAX_RERANKER_TOP_K,
+    build_rag_chat_payload,
     build_rag_payload,
+    build_search_payload,
     extract_token,
     flowise_final_json,
+    openai_chunk,
     parse_request,
     sse_flowise,
 )
@@ -73,6 +79,41 @@ app.add_middleware(
 async def _init_tracing() -> None:
     """Wire up OpenInference -> Phoenix tracing for the conversation proxy."""
     tracing.init()
+
+
+@app.on_event("startup")
+async def _ensure_default_collection() -> None:
+    """Create the default collection in the blueprint's vector DB if missing.
+
+    Runs in the background with retries: on a fresh install the ingestor may
+    start after the adapter. See ingestor_client.ensure_collection."""
+    if not ingestor_client.enabled():
+        return
+
+    async def _run() -> None:
+        for attempt in range(60):
+            try:
+                await ingestor_client.ensure_collection(settings.collection_name)
+                log.info("default collection %r ready in the blueprint vector DB", settings.collection_name)
+                return
+            except Exception as exc:  # ingestor not up yet
+                if attempt in (0, 10, 30):
+                    log.info("default collection not ready yet (%s); retrying", exc)
+                await asyncio.sleep(30)
+        log.warning("gave up creating default collection %r", settings.collection_name)
+
+    asyncio.create_task(_run())
+
+
+async def _ensure_rag_collections(payload: dict) -> None:
+    """rag-server 2.6 answers 400 for a missing collection; create it first."""
+    if not payload.get("use_knowledge_base") or not ingestor_client.enabled():
+        return
+    for name in payload.get("collection_names") or []:
+        try:
+            await ingestor_client.ensure_collection(name)
+        except Exception as exc:
+            log.warning("could not ensure collection %r: %s", name, exc)
 
 
 @app.on_event("shutdown")
@@ -139,10 +180,11 @@ async def _retrieve(question: str, collection: str, k: int | None = None):
     if settings.rag_base_url:
         try:
             async with httpx.AsyncClient(timeout=6) as client:
+                # reranker_top_k, not top_k: rag-server has no top_k field and
+                # silently ignored it (returning APP_RETRIEVER_TOPK chunks).
                 r = await client.post(
                     f"{settings.rag_base_url.rstrip('/')}/v1/search",
-                    json={"query": question, "collection_names": [collection],
-                          "top_k": top_k},
+                    json=build_search_payload(question, collection, top_k),
                 )
             if r.status_code == 200:
                 hits = []
@@ -218,10 +260,14 @@ async def _handle(body: dict):
     }
     _span_name = os.getenv("SPAN_NAME", "chat")
 
-    # ---- Local RAG path: retrieve from Milvus Lite + answer with local LLM ----
-    if settings.rag_mode == "local":
+    _conv_mode = modes.current() or None
+
+    # ---- Direct path: local RAG (Milvus Lite + local LLM), or LLM-only mode ----
+    # LLM-only mode (CONVERSATION_MODE=llm) lands here on a blueprint deployment
+    # too: no retrieval, straight to LLM_URL, rag-server not involved.
+    if not modes.prompt_via_rag_server():
         collection = override.get("collectionName", settings.collection_name)
-        use_kb = override.get("useKnowledgeBase", _effective_use_kb())
+        use_kb = modes.retrieval_on() and override.get("useKnowledgeBase", _effective_use_kb())
         hits = await _retrieve(question, collection) if use_kb else []
         log.info(
             "local-rag session=%s stream=%s coll=%s hits=%d q=%r",
@@ -234,7 +280,9 @@ async def _handle(body: dict):
 
         span = tracing.start_llm_span(
             _model, messages, _params, session_id=session_id,
-            span_name=_span_name, metadata={"source": "prompt", "mode": "local"},
+            span_name=_span_name,
+            metadata={"source": "prompt", "mode": "local" if use_kb else "llm",
+                      "conversation_mode": _conv_mode},
         )
         if not streaming:
             try:
@@ -267,11 +315,12 @@ async def _handle(body: dict):
     payload = build_rag_payload(
         question, remembered, inline_history, streaming, override, system_prompt,
         use_kb_default=_effective_use_kb(),
+        enable_guardrails=modes.enable_guardrails(),
     )
     log.info(
-        "prompt session=%s stream=%s kb=%s coll=%s q=%r",
+        "prompt session=%s stream=%s kb=%s coll=%s guardrails=%s q=%r",
         session_id, streaming, payload["use_knowledge_base"],
-        payload["collection_name"], question[:80],
+        payload["collection_names"], payload.get("enable_guardrails"), question[:80],
     )
 
     _bp_messages = (
@@ -280,8 +329,10 @@ async def _handle(body: dict):
     )
     span = tracing.start_llm_span(
         _model, _bp_messages, _params, session_id=session_id,
-        span_name=_span_name, metadata={"source": "prompt", "mode": "blueprint"},
+        span_name=_span_name,
+        metadata={"source": "prompt", "mode": "blueprint", "conversation_mode": _conv_mode},
     )
+    await _ensure_rag_collections(payload)
     if not streaming:
         try:
             resp = await complete_chat(payload)
@@ -442,6 +493,40 @@ async def caption_shim(request: Request):
     }
 
 
+# Browser-supplied service addresses must never steer the server-side search
+# (the kiosk can send them for its own NVIDIA-direct mode).
+_SEARCH_DROP_KEYS = ("vdb_endpoint", "embedding_endpoint", "embedding_model",
+                     "reranker_endpoint", "reranker_model")
+
+
+@app.post("/v1/search")
+async def v1_search(body: dict):
+    """Kiosk retrieval (conversation.generation=nim): the kiosk searches first,
+    puts the chunks in its prompt and then calls /v1/chat/completions with
+    use_knowledge_base=false. NVIDIA rag-server /v1/search, same request and
+    response shape. Empty results (not 404) when retrieval is off, so the
+    kiosk simply answers without context. Seen on a lab install 2026-12-12: with no
+    route here the kiosk got 404 and answered without the documents."""
+    empty = {"total_results": 0, "results": []}
+    if not modes.retrieval_on() or not settings.rag_base_url or not (body or {}).get("query"):
+        return empty
+    payload = {k: v for k, v in (body or {}).items() if k not in _SEARCH_DROP_KEYS}
+    if not payload.get("collection_names"):
+        payload["collection_names"] = [settings.collection_name]
+    await _ensure_rag_collections({"use_knowledge_base": True,
+                                   "collection_names": payload["collection_names"]})
+    try:
+        r = await shared_client().post(
+            f"{settings.rag_base_url.rstrip('/')}/v1/search", json=payload)
+    except Exception as exc:
+        log.warning("v1 search failed: %s", exc)
+        return empty
+    if r.status_code != 200:
+        log.warning("v1 search: rag-server %s: %s", r.status_code, r.text[:200])
+        return empty
+    return Response(content=r.content, status_code=200, media_type="application/json")
+
+
 @app.post("/v1/chat/completions")
 async def chat_completions_proxy(request: Request):
     body = await request.json()
@@ -487,7 +572,10 @@ async def chat_completions_proxy(request: Request):
     # Milvus-Lite store and inject them as context — so the digital human answers
     # from documents uploaded through the kiosk. No NVIDIA RAG blueprint, no
     # nv-ingest; identical on kubeadm and docker.
-    if settings.rag_mode == "local" and body.get("use_knowledge_base", _effective_use_kb()) and messages:
+    if modes.v1_via_rag_server():
+        return await _v1_via_rag_server(body, session_id, mem_last_user, request.headers)
+    if (settings.rag_mode == "local" and modes.retrieval_on()
+            and body.get("use_knowledge_base", _effective_use_kb()) and messages):
         collection = body.get("collection_name") or (body.get("collection_names") or [settings.collection_name])[0]
         last_user = next((m.get("content", "") for m in reversed(messages) if m.get("role") == "user"), "")
         if last_user:
@@ -597,6 +685,90 @@ async def chat_completions_proxy(request: Request):
             tracing.end_llm_span(span, "".join(collected), usage)
             if settings.v1_session_memory and session_id and mem_last_user and collected:
                 await store.append(session_id, mem_last_user, "".join(collected))
+
+    return StreamingResponse(gen(), media_type="text/event-stream")
+
+
+async def _v1_via_rag_server(body: dict, session_id, mem_last_user, headers):
+    """Kiosk /v1 chat in the rag / rag_guardrails modes: answer through NVIDIA
+    rag-server so retrieval (and NeMo Guardrails when on) apply to typed and
+    kiosk-voice turns, exactly as they do on the platform /prompt path.
+
+    rag-server's chunks are re-emitted as plain OpenAI chat.completion.chunk
+    frames ending in [DONE], so the kiosk's SSE reader needs no change.
+    """
+    # The mode decides retrieval here, not the client. The kiosk (generation=nim)
+    # searches itself via /v1/search and then sends use_knowledge_base=false with
+    # the chunks in its prompt; passed through, rag-server skipped retrieval and
+    # answered "I do not have access..." (lab install, 2026-12-13). So drop the
+    # client flag and let rag-server retrieve with the server's knowledge-base setting.
+    body = {k: v for k, v in body.items() if k != "use_knowledge_base"}
+    payload = build_rag_chat_payload(body, _effective_use_kb(), modes.enable_guardrails())
+    stream = bool(body.get("stream"))
+    model = await _served_model() or body.get("model") or settings.llm_model
+    params = {k: payload[k] for k in ("temperature", "top_p", "max_tokens") if k in payload}
+    chat_id = f"chatcmpl-rag-{uuid.uuid4().hex[:16]}"
+    log.info(
+        "v1 via rag-server session=%s stream=%s kb=%s coll=%s guardrails=%s",
+        session_id, stream, payload["use_knowledge_base"],
+        payload["collection_names"], payload.get("enable_guardrails"),
+    )
+    span = tracing.start_llm_span(
+        model, payload["messages"], params,
+        session_id=session_id,
+        user_id=body.get("user"),
+        metadata={"persona": headers.get("x-persona"), "language": headers.get("x-language"),
+                  "mode": "blueprint", "conversation_mode": modes.current() or None},
+        span_name=os.getenv("SPAN_NAME", "chat"),
+    )
+
+    await _ensure_rag_collections(payload)
+
+    def _remember(answer: str):
+        return (settings.v1_session_memory and session_id and mem_last_user and answer)
+
+    if not stream:
+        try:
+            resp = await complete_chat(payload)
+        except Exception as exc:
+            tracing.fail_llm_span(span, exc)
+            log.warning("rag-server chat failed: %s", exc)
+            return JSONResponse(
+                {"error": {"message": f"rag-server: {exc}", "type": "upstream_error"}},
+                status_code=502,
+            )
+        answer = extract_token(resp)
+        tracing.end_llm_span(span, answer)
+        if _remember(answer):
+            await store.append(session_id, mem_last_user, answer)
+        return JSONResponse({
+            "id": chat_id,
+            "object": "chat.completion",
+            "created": int(time.time()),
+            "model": model,
+            "choices": [{"index": 0, "finish_reason": "stop",
+                         "message": {"role": "assistant", "content": answer}}],
+        })
+
+    async def gen():
+        collected: list[str] = []
+        try:
+            async for chunk in stream_chat(payload):
+                tok = extract_token(chunk)
+                if tok:
+                    collected.append(tok)
+                    yield openai_chunk(tok, model, chat_id)
+            yield openai_chunk("", model, chat_id, finish="stop")
+            yield b"data: [DONE]\n\n"
+            tracing.end_llm_span(span, "".join(collected))
+        except Exception as exc:
+            log.exception("rag-server chat stream failed")
+            tracing.fail_llm_span(span, exc)
+            raise
+        finally:
+            answer = "".join(collected)
+            if _remember(answer):
+                await store.append(session_id, mem_last_user, answer)
 
     return StreamingResponse(gen(), media_type="text/event-stream")
 
@@ -758,6 +930,11 @@ async def upload_document(
     # ingestor is configured or the call fails (so a stand-alone kiosk still works).
     if settings.ingestor_url:
         import json as _json
+        # NVIDIA RAG 2.6 refuses uploads into a collection that does not exist yet.
+        try:
+            await ingestor_client.ensure_collection(coll)
+        except Exception as exc:
+            log.warning("could not ensure collection %r before upload: %s", coll, exc)
         # blocking=False: the ingestor accepts the file and runs nv-ingest ASYNC, then
         # registers the doc. A blocking call holds the HTTP request through the whole
         # (slow) pipeline and 504s at the ingress. The kiosk shows "processing"; the doc
@@ -766,9 +943,13 @@ async def upload_document(
         # custom_metadata / generate_summary are omitted (returns no task_id).
         data = _json.dumps({"collection_name": coll, "blocking": False,
                             "split_options": {"chunk_size": 512, "chunk_overlap": 150},
-                            # Full multimodal extraction — without this the ingestor's
-                            # defaults skip image OCR, so scanned/image-only PDFs yield
-                            # "No records with Embeddings to insert" and silently fail.
+                            # NOTE: extraction_options is NOT a DocumentUploadRequest
+                            # field in NVIDIA RAG 2.3.2 or 2.6.2 (ingestor_server/
+                            # server.py); the ingestor silently drops it. Image /
+                            # infographic extraction is set on the ingestor-server
+                            # itself (APP_NVINGEST_EXTRACTIMAGES, ..._EXTRACTINFOGRAPHICS,
+                            # both "False" in the 2.6.2 chart). Kept only as a
+                            # harmless hint for ingestors that do read it.
                             "extraction_options": {"extract_text": True,
                                                     "extract_tables": True,
                                                     "extract_charts": True,
@@ -832,7 +1013,25 @@ async def delete_document(
 ):
     _check_admin(authorization)
     coll = collection or settings.collection_name
-    deleted = await asyncio.to_thread(vectorstore.delete_doc, coll, name)
+    # Blueprint-ingested documents live in the blueprint's vector DB
+    # (Elasticsearch by default since 2.6), which the direct store below cannot
+    # reach: delete them through the ingestor. An ingestor failure is surfaced
+    # (502) unless the document was an adapter-owned direct-store one, so the
+    # kiosk never shows a document as removed while RAG still retrieves it.
+    ingestor_err = None
+    if ingestor_client.enabled():
+        try:
+            await ingestor_client.delete_document(coll, name)
+        except Exception as exc:
+            log.warning("ingestor delete failed for %s in %s: %s", name, coll, exc)
+            ingestor_err = exc
+    try:
+        deleted = await asyncio.to_thread(vectorstore.delete_doc, coll, name)
+    except Exception as exc:  # direct store absent/unreachable (blueprint-only setups)
+        log.warning("direct-store delete skipped for %s: %s", name, exc)
+        deleted = 0
+    if ingestor_err is not None and not deleted:
+        raise HTTPException(status_code=502, detail=f"ingestor delete failed: {ingestor_err}")
     try:
         p = _original_path(coll, name)
         if _os_mod.path.exists(p):
@@ -1092,6 +1291,40 @@ _KIOSK_CONFIG_FILE = "/data/kiosk-config.json"
 _KIOSK_DEFAULTS_FILE = "/data/kiosk-defaults.json"
 
 
+def _env_kiosk_defaults() -> dict:
+    """Install-time kiosk defaults from the environment (set by the Helm chart).
+
+    KIOSK_DEFAULTS_JSON: a kiosk-config fragment (relay URL, QR switch, ...).
+    KIOSK_PERSONAS_JSON: {"<lang>": "<persona id>", ...} from a Kubernetes Secret,
+    turned into languages.<lang>.miniprem.personaId (on-prem renderers; the kiosk
+    always uses the enterprise API/CDN for those). Both layer UNDER the on-box
+    defaults file and the Settings overrides, so an operator can still change
+    them at the kiosk. Bad JSON is logged and ignored, never fatal."""
+    import json as _json
+    out: dict = {}
+    raw = _os_pw.environ.get("KIOSK_DEFAULTS_JSON", "").strip()
+    if raw:
+        try:
+            val = _json.loads(raw)
+            if isinstance(val, dict):
+                out = val
+        except Exception:
+            log.warning("KIOSK_DEFAULTS_JSON is not valid JSON; ignored")
+    raw = _os_pw.environ.get("KIOSK_PERSONAS_JSON", "").strip()
+    if raw:
+        try:
+            personas = _json.loads(raw)
+        except Exception:
+            personas = None
+            log.warning("KIOSK_PERSONAS_JSON is not valid JSON; ignored")
+        if isinstance(personas, dict):
+            langs = out.setdefault("languages", {})
+            for lang, pid in personas.items():
+                if isinstance(lang, str) and isinstance(pid, str) and lang.strip() and pid.strip():
+                    langs.setdefault(lang.strip(), {}).setdefault("miniprem", {})["personaId"] = pid.strip()
+    return out
+
+
 def _deep_merge(base: dict, over: dict) -> dict:
     """Recursively merge `over` onto `base` (over wins). Used to layer the UI
     overrides on top of the on-box defaults seed."""
@@ -1110,13 +1343,13 @@ async def get_kiosk_config():
     fetches it at load and polls it while idle. Returns {"_rev": 0} if none.
     Layers a hand-editable /data/kiosk-defaults.json UNDER the UI overrides."""
     import os as _os, json as _json
-    defaults: dict = {}
+    defaults: dict = _env_kiosk_defaults()
     if _os.path.exists(_KIOSK_DEFAULTS_FILE):
         try:
             with open(_KIOSK_DEFAULTS_FILE) as f:
-                defaults = _json.load(f) or {}
+                defaults = _deep_merge(defaults, _json.load(f) or {})
         except Exception:
-            defaults = {}
+            pass
     # Defaults must never seed deploy-type (build-baked) or the rev counter.
     defaults.pop("deployType", None)
     defaults.pop("_rev", None)
@@ -1301,7 +1534,16 @@ async def list_collections_ep(authorization: str | None = Header(default=None)):
     """List Milvus collections (kiosk knowledge-base picker), minus blueprint
     internals."""
     _check_admin(authorization)
-    cols = await asyncio.to_thread(vectorstore.list_collections)
+    cols: list[str] = []
+    # Blueprint collections via the ingestor (works for Elasticsearch, the 2.6
+    # default, as well as Milvus); then any adapter-owned direct-store ones.
+    if ingestor_client.enabled():
+        try:
+            cols = await ingestor_client.list_collections()
+        except Exception as exc:
+            log.warning("ingestor collection listing failed (%s) — direct store only", exc)
+    local = await asyncio.to_thread(vectorstore.list_collections)
+    cols += [c for c in local if c not in cols]
     cols = [c for c in cols if c not in _INTERNAL_COLLECTIONS]
     return {"collections": cols}
 
@@ -1318,6 +1560,15 @@ async def create_collection_ep(request: Request, authorization: str | None = Hea
     # Milvus names: start with a letter/underscore, then letters/digits/underscore.
     if not _re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,254}", name):
         raise HTTPException(status_code=400, detail="invalid collection name (use letters, digits, underscore; start with a letter)")
+    if ingestor_client.enabled():
+        # Create it in the blueprint's vector DB so kiosk uploads (which go to the
+        # ingestor) and rag-server retrieval both see it. The ingestor picks the
+        # embedding dimension (2048 for 2.6's llama-nemotron-embed-vl-1b-v2).
+        try:
+            await ingestor_client.create_collection(name)
+        except Exception as exc:
+            raise HTTPException(status_code=502, detail=f"ingestor create failed: {exc}")
+        return {"ok": True, "collection": name, "via": "ingestor"}
     await asyncio.to_thread(vectorstore.ensure_collection, name)
     return {"ok": True, "collection": name}
 
@@ -1326,7 +1577,25 @@ async def create_collection_ep(request: Request, authorization: str | None = Hea
 async def delete_collection_ep(name: str, authorization: str | None = Header(default=None)):
     """Delete an entire collection and all its documents."""
     _check_admin(authorization)
-    await asyncio.to_thread(vectorstore.drop_collection, name)
+    # Blueprint collection (Elasticsearch/Milvus) via the ingestor, plus any
+    # same-named adapter-owned direct-store collection. Ingestor failure is a 502
+    # unless the name was a direct-store collection that was dropped here.
+    ingestor_err = None
+    if ingestor_client.enabled():
+        try:
+            await ingestor_client.delete_collection(name)
+        except Exception as exc:
+            log.warning("ingestor collection delete failed for %s: %s", name, exc)
+            ingestor_err = exc
+    local_dropped = False
+    try:
+        local_dropped = name in await asyncio.to_thread(vectorstore.list_collections)
+        await asyncio.to_thread(vectorstore.drop_collection, name)
+    except Exception as exc:  # direct store absent/unreachable (blueprint-only setups)
+        log.warning("direct-store drop skipped for %s: %s", name, exc)
+        local_dropped = False
+    if ingestor_err is not None and not local_dropped:
+        raise HTTPException(status_code=502, detail=f"ingestor delete failed: {ingestor_err}")
     return {"ok": True, "deleted": name}
 
 
@@ -1347,9 +1616,12 @@ async def document_markdown(
         # to THIS document, joined as the preview.
         try:
             async with httpx.AsyncClient(timeout=15) as client:
+                # Was top_k=50: not a rag-server field (ignored). reranker_top_k
+                # is capped at 25 by the server, so a preview built this way
+                # shows at most the 25 best-matching chunks of the document.
                 r = await client.post(
                     f"{settings.rag_base_url.rstrip('/')}/v1/search",
-                    json={"query": name, "collection_names": [coll], "top_k": 50},
+                    json=build_search_payload(name, coll, RAG_MAX_RERANKER_TOP_K),
                 )
                 if r.status_code == 200:
                     seen: set[str] = set()
@@ -1556,7 +1828,7 @@ async def health():
     # the connection hang exceeded the 1s probe timeout, so the kubelet crash-looped
     # the pod even though the DH can still converse via the LLM without retrieval.
     # Live doc/chunk counts live on /admin/collections instead.
-    rag = {"mode": settings.rag_mode}
+    rag = {"mode": settings.rag_mode, "conversation": modes.describe()}
     if settings.rag_mode == "local":
         rag["embed_url"] = settings.embed_url
         rag["llm_url"] = settings.llm_url
@@ -1620,3 +1892,29 @@ async def set_use_kb(enabled: bool, authorization: str | None = Header(default=N
     except Exception:
         pass
     return {"ok": True, "enabled": bool(enabled)}
+
+
+# --------------------------------------------------------------------------- #
+# Conversation mode: LLM only / RAG + LLM / RAG + guardrails + LLM (app/modes.py).
+# GET reports the effective mode and what this deployment can run, so the kiosk
+# can hide document upload in LLM-only mode. POST switches at runtime (persisted
+# to /data); {"mode": null} returns to the deployment's CONVERSATION_MODE.
+# --------------------------------------------------------------------------- #
+
+@app.get("/admin/conversation-mode")
+async def get_conversation_mode():
+    return modes.describe()
+
+
+@app.post("/admin/conversation-mode")
+async def set_conversation_mode(body: dict, authorization: str | None = Header(default=None)):
+    _check_admin(authorization)
+    mode = (body or {}).get("mode")
+    if mode is None or mode == "":
+        modes.clear_override()
+    else:
+        try:
+            modes.set_override(str(mode))
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+    return {"ok": True, **modes.describe()}

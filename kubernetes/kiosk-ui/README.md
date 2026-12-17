@@ -19,6 +19,7 @@ helm upgrade --install kiosk-ui ./kiosk-ui -n uneeq \
 | `Service/digitalhuman-interface:80` | the kiosk service the ingress targets |
 | `Ingress/kiosk-ui` | `/` → kiosk, `/v1` → rag-adapter (served as-is) |
 | `Ingress/kiosk-ui-proxies` | `/rag-admin`, `/host-admin`, `/monitor`, `/api/asr` (path stripped → backend) |
+| `Ingress/kiosk-ui-relay` | `/ws` → `digitalhuman-websocket-api:3001` (QR remote-mic relay). Off by default; enable with `--set ingress.routes.relay=true` when that Service is deployed |
 
 The proxy map (one front door → all services):
 

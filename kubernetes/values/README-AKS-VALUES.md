@@ -354,7 +354,7 @@ Expected: Each pod should have dedicated GPU access.
 Execute health check on each pod:
 
 ```bash
-kubectl exec -n uneeq-renderer renny-0 -- curl -s http://localhost:8081/health
+kubectl exec -n uneeq-renderer renny-0 -- curl -s http://localhost:8082/health
 ```
 
 Expected response:
@@ -389,7 +389,7 @@ Test service access:
 
 ```bash
 kubectl run test-pod --rm -it --image=nicolaka/netshoot --restart=Never -- \
-  curl http://renny-service.uneeq-renderer.svc.cluster.local:8081/health
+  curl http://renny-service.uneeq-renderer.svc.cluster.local:8082/health
 ```
 
 ### 4. Load Testing
@@ -398,7 +398,7 @@ Deploy test workload:
 
 ```bash
 kubectl run load-test --rm -it --image=williamyeh/hey --restart=Never -- \
-  /hey -z 60s -c 10 http://renny-service.uneeq-renderer.svc.cluster.local:8081/health
+  /hey -z 60s -c 10 http://renny-service.uneeq-renderer.svc.cluster.local:8082/health
 ```
 
 Monitor during load test:

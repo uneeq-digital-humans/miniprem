@@ -69,7 +69,9 @@ def test_override_config_controls_retrieval():
         override={"useKnowledgeBase": False, "collectionName": "acme_docs"},
     )
     assert payload["use_knowledge_base"] is False
-    assert payload["collection_name"] == "acme_docs"
+    # NVIDIA RAG 2.6 reads only the list form; collection_name is ignored there.
+    assert payload["collection_names"] == ["acme_docs"]
+    assert "collection_name" not in payload
     assert payload["stream"] is False
 
 

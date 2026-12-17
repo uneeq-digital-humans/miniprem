@@ -7,7 +7,15 @@ nemotron:
   #                               no node selector, no model PVCs are created. This is
   #                               how the kiosk consumes Riva STT hosted elsewhere.
   enabled: true
-  image: "nvcr.io/nim/nvidia/nemotron-asr-streaming:1.2.0"
+  image: "nvcr.io/nim/nvidia/nemotron-asr-streaming:1.5.0"
+  # NIM_TAGS_SELECTOR. Nemotron ASR Streaming 1.5.x profiles are selected by
+  # name, type and batch_size (NVIDIA ASR NIM support matrix); the 1.2.x
+  # "mode=str" tag no longer matches any profile.
+  #   type=en-US  English (US), lowest latency
+  #   type=multi  40 locales incl. en-GB, language_code=auto or a fixed code
+  #   batch_size  32 (64 streams, ~4 GB GPU), 128 (1024 streams, ~13 GB),
+  #               512 (4096 streams, ~23 GB, needs a 48 GB GPU)
+  tagsSelector: "name=nemotron-asr-streaming,type=en-US,batch_size=32"
   httpPort: 9000
   grpcPort: 50051
   resources:

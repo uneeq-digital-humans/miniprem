@@ -42,6 +42,11 @@ spec:
               value: {{ .Values.rag.model | quote }}
             - name: RAG_MODE
               value: {{ .Values.ragMode | quote }}
+            # Conversation mode (llm | rag | rag_guardrails); empty = legacy routing.
+            - name: CONVERSATION_MODE
+              value: {{ .Values.conversationMode | default "" | quote }}
+            - name: GUARDRAILS_AVAILABLE
+              value: {{ .Values.guardrailsAvailable | default false | quote }}
             # LLM the conversation proxy (/v1/chat/completions) forwards to + traces.
             - name: LLM_URL
               value: {{ .Values.llm.url | quote }}
@@ -78,6 +83,8 @@ spec:
               value: {{ .Values.streamFormat | quote }}
             - name: NV_INGEST_URL
               value: {{ .Values.nvIngest.url | quote }}
+            - name: INGESTOR_URL
+              value: {{ (.Values.ingestor).url | default "" | quote }}
             - name: ADMIN_API_KEY
               value: {{ .Values.admin.apiKey | quote }}
             - name: REDIS_URL
@@ -88,6 +95,22 @@ spec:
               value: {{ .Values.redis.maxHistoryTurns | quote }}
             - name: PROMPT_FILE
               value: "{{ .Values.prompt.mountPath }}/{{ .Values.prompt.fileName }}"
+            {{- with (.Values.kiosk).defaults }}
+            # Install-time kiosk-config defaults (relay URL, QR switch); the kiosk
+            # Settings can still override them on the box.
+            - name: KIOSK_DEFAULTS_JSON
+              value: {{ toJson . | quote }}
+            {{- end }}
+            {{- with ((.Values.kiosk).personasSecret).name }}
+            # {"<lang>": "<persona id>"} from an existing Secret, so persona IDs
+            # stay out of the Helm values and release record.
+            - name: KIOSK_PERSONAS_JSON
+              valueFrom:
+                secretKeyRef:
+                  name: {{ . | quote }}
+                  key: {{ (($.Values.kiosk).personasSecret).key | default "personas" | quote }}
+                  optional: true
+            {{- end }}
           volumeMounts:
             - name: persona-prompt
               mountPath: {{ .Values.prompt.mountPath | quote }}

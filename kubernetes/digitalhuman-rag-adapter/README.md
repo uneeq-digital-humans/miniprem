@@ -11,7 +11,7 @@ Kiosk ── STT ──► Renny ──(conversation endpoint set in UneeQ Admin
                        {question, history, overrideConfig:{sessionId}}             │ translate
                                                                                    ▼
                                           NVIDIA RAG  POST /v1/chat/completions
-                                          {messages, use_knowledge_base, collection_name}
+                                          {messages, use_knowledge_base, collection_names}
                                                                                    │
                        Flowise-style SSE  ◄── re-emit ◄── OpenAI SSE delta chunks ─┘
                                    │
@@ -27,7 +27,9 @@ rewrites those tags** — it passes the model output through verbatim.
 - UneeQ/Flowise speaks `POST /prompt/openai` (or `/api/v1/prediction/{id}`) with
   `{"question", "overrideConfig":{"sessionId"}}`.
 - NVIDIA RAG speaks OpenAI `POST /v1/chat/completions` with `{"messages":[...]}`
-  plus `use_knowledge_base` / `collection_name`.
+  plus `use_knowledge_base` / `collection_names` (a list; NVIDIA RAG 2.6 ignores
+  the old `collection_name`). Request shapes follow the API of blueprint v2.6.2
+  (rag-server/ingestor-server 2.6.0) and are also valid for 2.3.x.
 - The adapter translates both directions (incl. SSE streaming) and adds:
   - **Persona prompt injection** — the digital-human system prompt (identity +
     emoji→UneeQ-tag rules), mounted from a ConfigMap and **editable from the
@@ -49,10 +51,30 @@ Request (Flowise shape): `{"question": "...", "streaming": true,
 "useKnowledgeBase": true}}`. Streaming replies are `text/event-stream` with
 `data:{"event":"start|token|end|error","data":...}` frames.
 
+## Conversation modes
+`CONVERSATION_MODE` (chart `conversationMode`) decides where BOTH the platform
+voice path (`/prompt/...`) and the kiosk (`/v1/chat/completions`) send a turn:
+
+| Mode | Route | Use |
+|---|---|---|
+| `llm` | straight to `LLM_URL`, no retrieval | lowest latency |
+| `rag` | rag-server with `enable_guardrails=false` (or the local store when `RAG_MODE=local`) | answers grounded in documents |
+| `rag_guardrails` | rag-server with `enable_guardrails=true` | as `rag`, plus NeMo Guardrails on question and answer; needs `GUARDRAILS_AVAILABLE=true` |
+| empty | legacy: `/prompt` follows `RAG_MODE`, `/v1` goes straight to the LLM | existing installs |
+
+In RAG modes the kiosk's OpenAI request is converted for rag-server (system
+messages merged, sampling values clamped to rag-server's bounds, last turn the
+user's) and the reply is streamed back as plain OpenAI chunks ending in
+`[DONE]`. `GET /admin/conversation-mode` reports the mode and what this
+deployment can run; `POST /admin/conversation-mode {"mode": "llm"}` switches at
+runtime (persisted to `/data`), `{"mode": null}` returns to the configured mode.
+
 ## Configuration
 All via env (see `app/config.py`); the Helm chart wires them from `values.yaml`.
 Key ones: `RAG_BASE_URL`, `RAG_CHAT_PATH`, `RAG_MODEL`, `COLLECTION_NAME`,
-`USE_KNOWLEDGE_BASE`, `REDIS_URL`, `PROMPT_FILE`, `STREAM_FORMAT`.
+`USE_KNOWLEDGE_BASE`, `REDIS_URL`, `PROMPT_FILE`, `STREAM_FORMAT`, and
+`INGESTOR_URL` (chart `ingestor.url`): the NVIDIA ingestor-server, required for
+the kiosk document manager against a 2.6 blueprint (Elasticsearch by default).
 
 ## Deploy (MiniPrem)
 ```sh

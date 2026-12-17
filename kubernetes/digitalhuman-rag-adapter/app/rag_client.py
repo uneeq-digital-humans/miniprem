@@ -7,12 +7,17 @@ from typing import Any, AsyncIterator, Dict
 
 from .config import settings
 from .http_client import shared_client
+from .translate import extract_token
 
 log = logging.getLogger("rag-adapter.rag")
 
 
 def _headers() -> Dict[str, str]:
     h = {"Content-Type": "application/json", "Accept": "text/event-stream"}
+    # CAUTION (rag-server 2.6): a Bearer token on /generate and /search is
+    # forwarded to the vector DB as its auth token (_extract_vdb_auth_token in
+    # rag_server/server.py). Leave RAG_API_KEY empty unless the token is meant
+    # for the vector DB or a gateway in front of rag-server strips it.
     if settings.rag_api_key:
         h["Authorization"] = f"Bearer {settings.rag_api_key}"
     return h
@@ -47,9 +52,20 @@ async def stream_chat(payload: Dict[str, Any]) -> AsyncIterator[Dict[str, Any]]:
 
 
 async def complete_chat(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """Non-streaming completion. Returns the full OpenAI-style response."""
+    """Non-streaming completion. Returns an OpenAI-style response.
+
+    NVIDIA rag-server (2.3.x and 2.6.x) has no `stream` request field: its
+    /v1/chat/completions and /v1/generate ALWAYS reply as SSE ChainResponse
+    chunks (`stream` is commented out of the Prompt model in
+    src/nvidia_rag/rag_server/server.py), so `resp.json()` on that body failed.
+    Read the stream and join the deltas instead. stream_chat also parses a
+    plain JSON body, so an OpenAI-style non-streaming server still works.
+    """
     body = dict(payload)
     body["stream"] = False
-    resp = await shared_client().post(_url(), json=body, headers=_headers())
-    resp.raise_for_status()
-    return resp.json()
+    parts = [extract_token(chunk) async for chunk in stream_chat(body)]
+    return {
+        "object": "chat.completion",
+        "choices": [{"index": 0, "finish_reason": "stop",
+                     "message": {"role": "assistant", "content": "".join(parts)}}],
+    }

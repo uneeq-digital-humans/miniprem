@@ -77,7 +77,7 @@ spec:
         - name: NIM_GRPC_API_PORT
           value: {{ .Values.nemotron.grpcPort | quote }}
         - name: NIM_TAGS_SELECTOR
-          value: "mode=str"
+          value: {{ .Values.nemotron.tagsSelector | default "name=nemotron-asr-streaming,type=en-US,batch_size=32" | quote }}
         - name: NGC_API_KEY
           valueFrom:
             secretKeyRef:
