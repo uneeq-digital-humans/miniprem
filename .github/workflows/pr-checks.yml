@@ -12,3 +12,12 @@ permissions:
 jobs:
   checks:
     uses: ./.github/workflows/pr-checks-impl.yml
+
+  tracked-secrets:
+    name: No tracked credentials
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: scripts/check-tracked-secrets.sh

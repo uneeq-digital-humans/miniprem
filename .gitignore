@@ -86,7 +86,9 @@ docker/fast-whisper/models/
 commits.mdc
 
 # Claude (local agent definitions and personal notes)
-.claude/
+.claude/*
+!.claude/settings.json
+!.claude/skills/
 .mcp.json
 
 .playwright-mcp/
