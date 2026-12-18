@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docker/configuration.dat)",
+      "Read(./**/configuration.dat)",
+      "Bash(*configuration.dat*)",
+      "Read(./**/terraform.tfvars)",
+      "Read(./**/*.auto.tfvars)"
+    ],
+    "ask": [
+      "Bash(*scripts/destroy*)",
+      "Bash(*scripts/deploy*)",
+      "Bash(terraform apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(kubectl delete *)"
+    ]
+  }
+}
